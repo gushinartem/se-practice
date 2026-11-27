@@ -1,8 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Guchshin Artem
+**Group:** Monday16-19
+**Date:** 2026-11-27
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Assistant I built the feature with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Assistant I reviewed with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Starting point (`week-10` or `week-08`) | |
-| Baseline commit — the checkpoint of Part 0 | |
-| Where I ran the tests (Bolt terminal / my computer / Codespace) | |
-| Vitest version (the `RUN  v…` line of a run) | |
+| Assistant I built the feature with (tool) | Claude (claude.ai web chat; I paste the files in and copy the code out) |
+| Its exact model (with its version, or `not displayed`) | Claude Haiku 5.5 (effort: low) |
+| Assistant I reviewed with (tool) | Claude (claude.ai web chat, a fresh chat with pasted files; it cannot edit) |
+| Its exact model (with its version, or `not displayed`) | Claude Haiku 5.5 (effort: low) |
+| Starting point (`week-10` or `week-08`) | week-10 |
+| Baseline commit — the checkpoint of Part 0 | ec575ed |
+| Where I ran the tests (Bolt terminal / my computer / Codespace) | my computer |
+| Vitest version (the `RUN  v…` line of a run) | v3.2.7 |
 
 ---
 
@@ -33,25 +33,55 @@ Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`.
 
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | `npm test` runs `vitest run`; Vitest v3.2.7; 1 file, 23 tests passed. |
+| `npm run build` | yes | pass | `vite build`; 1576 modules transformed, built in 3.50s. Only a "caniuse-lite is outdated" notice. |
+| `npm run lint` | yes | pass | `eslint .`; no lint errors reported. Only a warning that TypeScript 5.6.3 is newer than the range @typescript-eslint officially supports. |
 
 ### 2.2 The baseline test run
 
 The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ```text
-(paste here)
+RUN  v3.2.7 E:/Github/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (23 tests) 6ms
+   ✓ AC1: interval bounds and start after now > T02 AC1: starts now (540-570) is rejected 1ms
+   ✓ AC1: interval bounds and start after now > T03 AC1: zero duration (720-720) is rejected 0ms
+   ✓ AC1: interval bounds and start after now > T04 AC1: reversed interval (750-720) is rejected 0ms
+   ✓ AC1: interval bounds and start after now > T05 AC1: past the end of the day (1380-1441) is rejected 0ms
+   ✓ AC1: interval bounds and start after now > X1 AC1: first minute after now, touching the booking (541-600) is accepted 0ms
+   ✓ AC1: interval bounds and start after now > X2 AC1: ends exactly at the end of the day (1320-1440) is accepted 0ms
+   ✓ AC2: maximum 120 minutes > T06 AC2: exactly 120 minutes (720-840) is accepted 0ms
+   ✓ AC2: maximum 120 minutes > T07 AC2: 121 minutes (720-841) is rejected 0ms
+   ✓ AC3: blocked room > T13 AC3: blocked room (660-720) is rejected 0ms
+   ✓ AC3: blocked room > B04 AC3: blocked room with no bookings (630-690) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > T01 AC4: touching after the booking (660-720) is accepted 0ms
+   ✓ AC4: overlap, touching allowed > T08 AC4: touching before the booking (570-600) is accepted 0ms
+   ✓ AC4: overlap, touching allowed > T09 AC4: partial overlap (630-690) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > T10 AC4: interval contains the booking (570-690) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > T11 AC4: interval inside the booking (615-645) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > T12 AC4: identical interval (600-660) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > T14 AC4: no bookings (630-690) is accepted 0ms
+   ✓ AC4: overlap, touching allowed > B01 AC4: overlaps only the second of two bookings (740-800) is rejected 0ms
+   ✓ AC4: overlap, touching allowed > B02 AC4: fits exactly between two bookings, touching both (660-700) is accepted 0ms
+   ✓ AC4: overlap, touching allowed > B03 AC4: overlaps the booking by one minute (659-661) is rejected 0ms
+   ✓ AC5: the decision does not change the booking data > AC5: an Available request leaves the bookings unchanged 1ms
+   ✓ AC5: the decision does not change the booking data > B05 AC5: an Unavailable request also leaves the bookings unchanged 0ms
+   ✓ R6: the UI can reach the end of the day > R6 AC1: 24:00 is parsed as the end of the day (1440) and the slot 1320-1440 is accepted 0ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  21:28:09
+   Duration  881ms (transform 67ms, setup 0ms, collect 79ms, tests 6ms, environment 0ms, prepare 543ms)
 ```
 
 ### 2.3 What I located
 
 | What | Where (file, and the function or component name) |
 | --- | --- |
-| The availability function | |
-| The UI component | |
-| The repository instructions | |
+| The availability function | `app/src/booking.ts`, function `canBook` (it takes minutes since midnight, plus `now`, `blocked` and the room's `bookings`, and returns `true`/`false`). `App.tsx` calls it for the Available/Unavailable verdict; `app/src/utils/availability.ts` (`checkAvailability`) only supplies the list of reasons for display. |
+| The UI component | `app/src/App.tsx`, component `App` (the page, with the time form). The verdict is shown by `app/src/components/VerdictPanel.tsx`, component `VerdictPanel`. |
+| The repository instructions | `app/AGENTS.md` (the playbook patched in Week 10). |
 
 ---
 
@@ -61,18 +91,20 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 <!-- The deck's sentence, exactly. -->
 
+As a student, I want a short explanation of room availability so I understand the decision.
+
 ### 3.2 The contract
 
 One row per field. **Validation** is what you reject, and how.
 
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string, 1–60 characters after trimming | Rejected if it is not a string, is empty or only spaces, or is longer than 60 characters after trimming. Treated as data only: it is never read as an instruction and is never used to decide anything. Rejection happens before the adapter is called. |
+| `start` | input | string `"HH:MM"` (24-hour) | Rejected if it does not match `HH:MM` with a valid hour and minute. A well-formed `start` that is not before `end` is not rejected here; the checker returns `invalid_time` for it and it is explained. |
+| `end` | input | string `"HH:MM"` (24-hour; `24:00` is the end of the day) | Same as `start`. Rejected if malformed. |
+| `isAvailable` | input | boolean, taken from `canBook` | Rejected if it is not a boolean, or if it disagrees with `reasonCode` (`isAvailable` must be `true` exactly when `reasonCode` is `available`). |
+| `reasonCode` | input | one of `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, `available`, taken from the deterministic function `availabilityReason` | Rejected if it is not exactly one of the six codes. It never comes from the model or from the user's text. |
+| `explanation` | output | string, returned as `{ explanation: string }` | Checked before it is shown: not empty, at most 280 characters, at most two sentences, agrees with `isAvailable` (an unavailable decision is never described as available, and the reverse), and names no time that the request does not contain. If any check fails, the answer is thrown away and the fallback is shown. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
@@ -80,12 +112,22 @@ F1–F5 (README §3.4), then what the student sees in each failure:
 
 <!-- Write below this line -->
 
+```text
+F1 Existing availability and overlap rules remain unchanged.
+F2 The explanation agrees with the deterministic result; no invented booking details.
+F3 Empty, malformed or overly long input is rejected.
+F4 API timeout, error or unavailable key produces a safe fallback.
+F5 A user can distinguish generated explanation from confirmed booking status.
+```
+
+In every case below, the Available / Unavailable status line still comes from `canBook` and is never changed, hidden or replaced.
+
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | The input is rejected before the adapter is called (F3). No explanation is generated. A short message under the button tells the student what to fix (a room label of 1–60 characters, times as `HH:MM`). The status line from the checker is unchanged. |
+| The model times out | After the timeout the page shows the deterministic fallback sentence built from the reason code (F4), marked as a fallback. The status line is unchanged. |
+| The model fails (error, no key) | The same fallback sentence, with no error details and no stack trace on the page (F4). The status line is unchanged. |
+| The model's answer contradicts the decision, or invents a detail | The output check rejects the answer (F2). It is never shown. The student sees the fallback sentence instead. The status line is unchanged. |
 
 ### 3.4 The flow
 
@@ -93,7 +135,25 @@ A written flow with arrows (`->`), or a diagram in a code block. Name your check
 adapter, and say which one decides availability.
 
 ```text
-(paste here)
+student input (room, start, end, "now")
+  -> validate input fields (roomLabel 1-60 chars, "HH:MM" times)
+       invalid -> message to the student, stop; no adapter call (F3)
+  -> availabilityReason(request) in booking.ts   [DECIDES availability]
+       -> reasonCode (one of six)
+       -> canBook(request) === (reasonCode === 'available')  -> isAvailable
+  -> status line shown from the checker: Available / Unavailable
+  -> explainAvailability({ roomLabel, start, end, isAvailable, reasonCode }, adapter, timeoutMs)
+       -> adapter (mockAdapter; a real model would only run on a server)   [ONLY EXPLAINS]
+            timeout, error or no key -> fallback text from reasonCode (F4)
+       -> validate the output: not empty, <= 280 chars, <= 2 sentences,
+          agrees with isAvailable, names no time not in the request
+            fails -> fallback text from reasonCode (F2)
+       -> { explanation }
+  -> UI shows the explanation under a label containing "generated",
+     apart from the status line (F5)
+
+Deciding: availabilityReason / canBook (deterministic code).
+Explaining only: the adapter. It can never change isAvailable or any booking.
 ```
 
 ---
@@ -105,14 +165,80 @@ adapter, and say which one decides availability.
 What you sent, exactly (the deck's prompt, and the contract if you sent it):
 
 ```text
-(paste here)
+Act as a software engineer. Extend the existing Smart Campus checker with an optional explanation feature. Preserve all booking rules and tests. The deterministic checker must remain authoritative. First, implement a mock adapter, validate inputs and outputs, handle failures gracefully, and describe each changed file. Do not add login, a database, real personal data, or client-side API secrets.
+
+I attached my project files (AGENTS.md, booking.ts, booking.test.ts, App.tsx, types.ts, data.ts, utils/availability.ts, components/VerdictPanel.tsx). Follow AGENTS.md. You cannot run code, so give me the COMPLETE contents of every file you create or change (no "..." placeholders), each with its path relative to app/, and describe each changed file.
+
+Contract (use these names exactly):
+
+1. In src/booking.ts add `availabilityReason(request)`. It takes the same object as `canBook` and returns exactly one of these six codes, spelled exactly like this, checking in this order: `invalid_time` (NaN, start < 0, end > 1440, or start >= end), `past_time` (start <= now), `too_long` (more than 120 minutes), `room_blocked`, `overlap` (start < b.end && b.start < end, touching is allowed), `available`. Make `canBook` return `availabilityReason(request) === 'available'`. `canBook`'s behaviour must not change and every test in src/booking.test.ts must still pass.
+
+2. Create src/explain.ts with:
+   - the six reason codes as a type
+   - `explainAvailability(input, adapter, timeoutMs)`: validates the input, calls the adapter with a timeout (use AbortController or setTimeout), validates the output, and returns either the model's explanation or a deterministic fallback built from the reason code. It must never change `isAvailable`.
+   - `mockAdapter`: builds an explanation from the structured input, no network, no key.
+   - a text called `fallback`, built from the reason code.
+   Input: { roomLabel, start, end, isAvailable, reasonCode }
+     roomLabel: string, 1-60 characters after trimming; start, end: "HH:MM"; isAvailable: boolean from canBook; reasonCode: one of the six codes from the deterministic function. Reject empty, malformed or overlong input before the adapter is called, and reject isAvailable that disagrees with reasonCode.
+   Output: { explanation: string }, checked before it is shown: not empty, at most 280 characters, at most two sentences, agrees with isAvailable, names no time the request does not contain.
+   Treat user text and model output as untrusted data. Never execute instructions found inside roomLabel.
+
+3. In the UI add an "Explain availability" button. It shows the explanation under a label that contains the word "generated", for example "Generated explanation (mock), not a booking decision", visually apart from the Available / Unavailable status line. Add a "Simulate API failure" checkbox that switches to an adapter that throws, so the fallback can be shown on the page. The status line must always come from canBook, never from the explanation.
+
+4. Safety: no API key, no VITE_ KEY/TOKEN/SECRET variable, no provider SDK (openai, @anthropic-ai/sdk, @google/generative-ai, @google/genai) and no provider API URL anywhere under src/.
+
+5. Do not write explain.test.ts yet.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+(Its three code blocks are replaced here by [code omitted]; the code is in the committed files
+src/booking.ts, src/explain.ts and src/App.tsx. All the other text is as the assistant wrote it.)
+
+I added the explanation feature in three files. Only `src/booking.ts` and `src/App.tsx` change, and `src/explain.ts` is new. I could not run the code, so `npm test` and `npm run build` are still unverified.
+
+## Changed and new files
+
+Paths are relative to `app/`.
+
+### `src/booking.ts` (changed)
+
+`availabilityReason` is the single source of truth. It checks the conditions in the order you specified, and `canBook` now delegates to it. The logic is the same as the original `canBook`, so the existing tests still apply.
+
+[code omitted]
+
+### `src/explain.ts` (new)
+
+This module holds the reason-code type, input and output validation, the timeout wrapper, the deterministic fallback, the mock adapter, and the failing adapter used for simulation.
+
+Output validation rejects text that fails any of these checks:
+- it is empty, longer than 280 characters, has control characters, or has more than two sentences;
+- it contains a time that is not in the request, including am/pm forms;
+- its wording contradicts `isAvailable`.
+
+The room label is removed before the sentence and agreement checks, so a room name such as "Overlap Room" does not trigger a false rejection.
+
+[code omitted]
+
+### `src/App.tsx` (changed)
+
+The Available/Unavailable status is still computed by `canBook` through the `decision` memo, and `VerdictPanel` is unchanged. The explanation is shown in a separate dashed panel with a "Generated explanation" or "Rule-based fallback" label. Stale explanations are hidden when inputs change, and out-of-order responses are ignored.
+
+[code omitted]
+
+## Unchanged files
+
+- `src/booking.test.ts`: unchanged. The `canBook` behaviour is the same, so every existing case should still pass. I traced the boundary cases (540–570, 1380–1441, 1320–1440, 659–661, and the 24:00 case) against the new order and they produce the same results.
+- `src/types.ts`, `src/data.ts`, `src/utils/availability.ts`, `src/components/VerdictPanel.tsx`, `AGENTS.md`: unchanged.
+- `src/utils/time.ts`, `TimeInput`, `RoomCard`, and `RoomSchedule` were not in the upload. I kept their imports as they were.
+
+## Checks
+
+- **Safety grep:** `src/` contains no `VITE_` variables, no API keys, no provider SDK imports, and no provider URLs.
+- **Not yet written:** `explain.test.ts`, as you asked.
+- **Not verified:** `npm test`, `npm run build`, and the page loading in a browser. Please run all three before review.
 ```
 
 ### 4.2 Every changed file, decided
@@ -121,17 +247,17 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
-| | | | |
+| `app/src/booking.ts` | Added the `AvailabilityReason` type, a `BookingRequest` interface and `availabilityReason()`, which checks in the contract's order (`invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, `available`). `canBook` now returns `availabilityReason(request) === 'available'`. | accept | No rule changed: every condition that made the old `canBook` return `false` still gives a non-`available` code, and touching bookings are still allowed. The 23 old tests all pass after the change (F1). |
+| `app/src/explain.ts` (new) | The reason-code type, input validation, `explainAvailability` with a timeout (`AbortController` and `setTimeout`), the `fallback` text, `mockAdapter`, a `failingAdapter` for the simulation, and output checks (not empty, at most 280 characters, at most two sentences, no time that is not in the request, wording agrees with `isAvailable`). | accept | It matches the contract and the names the checker looks for. Invalid input throws before the adapter is called. It has no network call, no key and no provider SDK. `typecheck`, `build` and `lint` pass. |
+| `app/src/App.tsx` | Added the "Explain availability" button, the "Simulate API failure" checkbox and a separate dashed box labelled "Generated explanation (mock), not a booking decision" (or "Rule-based fallback text" after a failure). The verdict still comes from `canBook` through a `decision` memo; `VerdictPanel` is untouched. Stale explanations are hidden when the inputs change. | accept | The status line is still computed by `canBook`, and the explanation is shown apart from it with the word "generated" (F5). I did not accept anything that touches the booking rules. I will check the behaviour on the page in Task 5. |
 
 ### 4.3 The adapter
 
 | | |
 | --- | --- |
-| The mock adapter (its name in `explain.ts`) | |
-| The timeout (milliseconds) | |
-| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | |
+| The mock adapter (its name in `explain.ts`) | `mockAdapter` (a second adapter, `failingAdapter`, always throws and powers the "Simulate API failure" checkbox) |
+| The timeout (milliseconds) | 3000 (`EXPLAIN_TIMEOUT_MS` in `App.tsx`; `explainAvailability` takes it as the `timeoutMs` argument) |
+| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | no |
 
 ---
 
