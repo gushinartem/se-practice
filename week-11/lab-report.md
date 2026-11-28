@@ -535,17 +535,39 @@ caught and which it could not:
 
 ### 8.1 The first fix
 
-**Finding:** V?
+**Finding:** V1
 
 **Why it is necessary:**
 
+F3 says malformed input must be rejected, and the contract says `isAvailable` and `reasonCode` come from the deterministic checker. `validateInput` accepted a window whose start is not before its end (12:30–12:00, or 12:00–12:00) together with `reasonCode: available` or `overlap`, and the module explained it as "Room 101 is free from 12:30 to 12:00." The page cannot send such input today, because it builds the input from `availabilityReason`, but `explainAvailability` is a module with its own contract, and any other caller (a server, a test, a later change) could. The module should not trust its caller on a rule the checker already owns. A reversed window can only come from `invalid_time`, so any other code with such a window is a contradiction and is rejected before the adapter is called. I reproduced the bug first: two tests titled `V1 F3: …` failed before the fix and pass after it.
+
 **What I rejected from the assistant's proposal, and why:**
+
+The reviewer recommended rejecting whenever `toMinutes(start) >= toMinutes(end)`. I rejected that part. It would also reject a genuine `invalid_time` request (12:30–12:00), which my test E4 sends on purpose and expects to be explained as "not valid"; the student who typed a reversed window should get an explanation, not an error. My fix rejects a reversed or empty window only when the reason code is not `invalid_time`. I also kept the end-of-day case working (`24:00` is 1440, so 22:00–24:00 is still accepted), and I added tests for both of these so the fix cannot narrow the feature by accident. I took the reviewer's suggested test title format (`V1 F3: …`).
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index ae5bcd5..9ce2dc0 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -121,6 +121,12 @@ function validateInput(raw: unknown): ExplainInput {
+     throw new ExplainInputError("isAvailable disagrees with reasonCode.");
+   }
+
++  // V1 fix: a window whose start is not before its end can only be explained as
++  // invalid_time. Any other reason code with such a window is a contradictory input.
++  if (reasonCode !== "invalid_time" && toMinutes(r.start) >= toMinutes(r.end)) {
++    throw new ExplainInputError("start must be before end for this reason code.");
++  }
++
+   return {
+     roomLabel,
+     start: r.start,
 ```
+
+The new tests are in `app/src/explain.fixes.test.ts` (4 tests, all titled `V1 F3: …`). Before the fix: 2 failed, 2 passed. After the fix: all 4 pass, and the whole suite is 39 passed.
 
 ### 8.2 The second fix
 

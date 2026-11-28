@@ -121,6 +121,12 @@ function validateInput(raw: unknown): ExplainInput {
     throw new ExplainInputError("isAvailable disagrees with reasonCode.");
   }
 
+  // V1 fix: a window whose start is not before its end can only be explained as
+  // invalid_time. Any other reason code with such a window is a contradictory input.
+  if (reasonCode !== "invalid_time" && toMinutes(r.start) >= toMinutes(r.end)) {
+    throw new ExplainInputError("start must be before end for this reason code.");
+  }
+
   return {
     roomLabel,
     start: r.start,
