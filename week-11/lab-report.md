@@ -571,17 +571,44 @@ The new tests are in `app/src/explain.fixes.test.ts` (4 tests, all titled `V1 F3
 
 ### 8.2 The second fix
 
-**Finding:** V?
+**Finding:** V2
 
 **Why it is necessary:**
 
+F2 says the explanation must agree with the deterministic result. The output check decided agreement with two short word lists, so a model answer such as "Room 101 is booked from 11:00 to 12:00" for an *available* room, or "Room 101 is open from 10:30 to 11:30" for an *overlap*, passed every check and would have been shown to the student as the generated explanation, right under a status line that says the opposite. The mock adapter never writes these phrases, so the shipped page is not affected today, but this check is the only protection when a real model is connected, and a contradiction is the exact failure the feature must not show. I reproduced it first: three tests titled `V2 F2: …` failed before the fix (`is booked`, `occupied`, `open` all came back as `adapter` output) and pass after it. I did not claim that a word list can prove agreement; it only catches more of the obvious contradictions.
+
 **What I rejected from the assistant's proposal, and why:**
+
+The reviewer suggested adding the missing words ("booked", "occupied", "in use", "reserved", "taken", "open", "vacant", "bookable") to both lists. I rejected adding a bare "booked": it would reject correct answers such as "free from 11:00 to 12:00, so it can be booked", which is how one of my own prompt answers (A1) was worded. I matched "booked", "occupied", "reserved" and "taken" only after "is", "are" or "was", kept "in use" as a phrase, and gave the new unavailable-side words (`open`, `vacant`, `unoccupied`, `bookable`) the same "not" exception that `available` and `free` already had, so "is not open" and "is not bookable" are still accepted. Two more tests (`can be booked` for an available room, and `not open` / `not bookable` for an overlap) protect that wording. I also did not take the reviewer's wider advice to rewrite the check into a semantic one; that would be an unrelated refactor.
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 9ce2dc0..34fde38 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -70,11 +70,15 @@ const CONTROL_RE = /[\u0000-\u001f\u007f]/;
+ const TIME_TOKEN_RE = /\b(\d{1,2}):(\d{2})\b/g;
+ const MERIDIEM_RE = /\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)/i;
+ // Output that contradicts an available verdict.
++// V2 fix: also catches "is/are/was booked", occupied, reserved, taken and "in use".
++// A bare "booked" is not banned, so "it can be booked" is still accepted.
+ const NEGATIVE_WORDS_RE =
+-  /\b(unavailable|not\s+available|not\s+free|cannot|can't|blocked|overlap\w*|conflict\w*|too\s+long|in\s+the\s+past|already\s+booked)\b/i;
++  /\b(unavailable|not\s+available|not\s+free|cannot|can't|blocked|overlap\w*|conflict\w*|too\s+long|in\s+the\s+past|already\s+booked|(?:is|are|was)\s+(?:fully\s+)?(?:booked|occupied|reserved|taken)|in\s+use)\b/i;
+ // Output that claims availability for an unavailable verdict.
++// V2 fix: also catches open, vacant, unoccupied and bookable; "not open" and
++// "not bookable" are still accepted, as "not available" and "not free" already were.
+ const POSITIVE_WORDS_RE =
+-  /(?<!\bnot\s)\b(available|free)\b|\bcan\s+be\s+booked\b|\byou\s+can\s+book\b/i;
++  /(?<!\bnot\s)\b(available|free|open|vacant|unoccupied|bookable)\b|\bcan\s+be\s+booked\b|\byou\s+can\s+book\b/i;
+
+ function toMinutes(hhmm: string): number {
+   const [h, m] = hhmm.split(":");
 ```
+
+The new tests are in `app/src/explain.fixes.test.ts` (5 tests titled `V2 F2: …`). Before the fix: 3 failed, 6 passed. After the fix: all 9 in that file pass, and the whole suite is 44 passed.
 
 ### 8.3 The final run
 

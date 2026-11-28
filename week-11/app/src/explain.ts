@@ -70,11 +70,15 @@ const CONTROL_RE = /[\u0000-\u001f\u007f]/;
 const TIME_TOKEN_RE = /\b(\d{1,2}):(\d{2})\b/g;
 const MERIDIEM_RE = /\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)/i;
 // Output that contradicts an available verdict.
+// V2 fix: also catches "is/are/was booked", occupied, reserved, taken and "in use".
+// A bare "booked" is not banned, so "it can be booked" is still accepted.
 const NEGATIVE_WORDS_RE =
-  /\b(unavailable|not\s+available|not\s+free|cannot|can't|blocked|overlap\w*|conflict\w*|too\s+long|in\s+the\s+past|already\s+booked)\b/i;
+  /\b(unavailable|not\s+available|not\s+free|cannot|can't|blocked|overlap\w*|conflict\w*|too\s+long|in\s+the\s+past|already\s+booked|(?:is|are|was)\s+(?:fully\s+)?(?:booked|occupied|reserved|taken)|in\s+use)\b/i;
 // Output that claims availability for an unavailable verdict.
+// V2 fix: also catches open, vacant, unoccupied and bookable; "not open" and
+// "not bookable" are still accepted, as "not available" and "not free" already were.
 const POSITIVE_WORDS_RE =
-  /(?<!\bnot\s)\b(available|free)\b|\bcan\s+be\s+booked\b|\byou\s+can\s+book\b/i;
+  /(?<!\bnot\s)\b(available|free|open|vacant|unoccupied|bookable)\b|\bcan\s+be\s+booked\b|\byou\s+can\s+book\b/i;
 
 function toMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":");
