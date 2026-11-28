@@ -567,7 +567,7 @@ index ae5bcd5..9ce2dc0 100644
      start: r.start,
 ```
 
-The new tests are in `app/src/explain.fixes.test.ts` (4 tests, all titled `V1 F3: …`). Before the fix: 2 failed, 2 passed. After the fix: all 4 pass, and the whole suite is 39 passed.
+The new tests are in `app/src/fixes.test.ts` (4 tests, all titled `V1 F3: …`). Before the fix: 2 failed, 2 passed. After the fix: all 4 pass, and the whole suite is 39 passed.
 
 ### 8.2 The second fix
 
@@ -608,7 +608,7 @@ index 9ce2dc0..34fde38 100644
    const [h, m] = hhmm.split(":");
 ```
 
-The new tests are in `app/src/explain.fixes.test.ts` (5 tests titled `V2 F2: …`). Before the fix: 3 failed, 6 passed. After the fix: all 9 in that file pass, and the whole suite is 44 passed.
+The new tests are in `app/src/fixes.test.ts` (5 tests titled `V2 F2: …`). Before the fix: 3 failed, 6 passed. After the fix: all 9 in that file pass, and the whole suite is 44 passed.
 
 ### 8.3 The final run
 
@@ -703,7 +703,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L10 | The checker reports "8.1: the diff". The `git diff` of my V1 fix in §8.1 is real and unedited, but the fix is a pure insertion (7 added lines in `validateInput`, none removed), and the checker accepts a diff only if it has both removed and added lines. The §8.2 diff, which replaces two regexes, passes. I did not invent a removed line or rewrite the fix to match the pattern. The rest of §8.1 (the finding ID V1, why the fix is necessary, what I rejected from the assistant's proposal) is complete, and the V1 tests failed before the fix and pass after it. |
 
 ---
 
@@ -716,5 +716,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      VITE_ key; I rejected that file and kept the mock (X4). The reviewer's V3, 'prompt injection
      through roomLabel', was unsupported: the label comes from a fixed list. E8 failed at first
      because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
-
+     
 <!-- Write your reflection below this line -->
+
+The assistant (Claude Haiku 5.5 in a web chat) wrote availabilityReason, explain.ts and the App.tsx button; I accepted all three after the 23 old tests, typecheck, build and lint passed and I checked the page by hand. Tests E1–E9 and both fixes were also written with AI help. I chose prompt B because C added unsupported detail and A left the codes undefined. The reviewer's V1 (reversed window accepted) and V2 (word lists missing "booked" and "open") were confirmed by tests that failed before the fix. I rejected its advice to reject every start >= end, because E4 needs invalid_time explained, and to ban a bare "booked". I found V6 myself ("blocked for maintenance" is invented) and left it unfixed. The reviewer ran no code, so I labelled by reproduction.
