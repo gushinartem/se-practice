@@ -346,31 +346,39 @@ Confirmed: prompt B is in `app/src/explain.ts` as the exported constant `SYSTEM_
 
 | ID | Case | Expected | Observed | Verdict | How |
 | --- | --- | --- | --- | --- | --- |
-| E1 | available | | | | |
-| E2 | overlap | | | | |
-| E3 | blocked room | | | | |
-| E4 | invalid time | | | | |
-| E5 | past time | | | | |
-| E6 | empty input | | | | |
-| E7 | long input | | | | |
-| E8 | timeout | | | | |
-| E9 | simulated API failure | | | | |
-| UI | the UI never changes the deterministic decision | | | | |
+| E1 | available | Reason code `available`, `isAvailable` true; the explanation says the room is free/available | Code `available`, `isAvailable` true. The mock explanation passed the output check and says the room is free from 11:00 to 12:00. | pass | `E1 F2: an available request is explained as available` |
+| E2 | overlap | Reason code `overlap`, `isAvailable` false; the explanation says unavailable and mentions the overlap | Code `overlap`, `isAvailable` false. The explanation passed the output check and says the room already has a booking that overlaps 10:30 to 11:30. | pass | `E2 F2: an overlapping request is explained as unavailable and mentions the overlap` |
+| E3 | blocked room | Reason code `room_blocked`, `isAvailable` false; the explanation says blocked | Code `room_blocked`, `isAvailable` false. The explanation says the room is blocked. | pass | `E3 F2: a blocked room gives room_blocked and an explanation that says blocked` |
+| E4 | invalid time | Reason code `invalid_time` for 12:30–12:00 | Code `invalid_time`, `isAvailable` false. The explanation says the window is not valid. | pass | `E4 F2: an invalid time (12:30-12:00) gives invalid_time` |
+| E5 | past time | Reason code `past_time` for 08:00–08:30 at 09:00 | Code `past_time`, `isAvailable` false. The explanation says the start has already passed. | pass | `E5 F2: a past time (08:00-08:30 at 09:00) gives past_time` |
+| E6 | empty input | A blank room label is rejected before the adapter is called | `explainAvailability` rejected with `ExplainInputError`; the adapter's call counter stayed at 0. | pass | `E6 F3: an empty room label is rejected before the adapter is called` |
+| E7 | long input | A 500-character room label is rejected | Rejected with `ExplainInputError` before the adapter was reached (call counter 0). | pass | `E7 F3: a 500-character room label is rejected before the adapter is called` |
+| E8 | timeout | The fallback, within the timeout | With a 50 ms timeout and an adapter that never resolves, the result had `source` "fallback", `failure` "timeout", the exact fallback text, and took under 1000 ms. | pass | `E8 F4: an adapter that never answers times out into the fallback` |
+| E9 | simulated API failure | The fallback | A throwing adapter, and the page's `failingAdapter`, both gave `source` "fallback", `failure` "adapter_error" and the fallback text. | pass | `E9 F4: an adapter that throws gives the fallback` |
+| UI | the UI never changes the deterministic decision | The status line stays exactly as `canBook` decided, with or without an explanation, and also after a failure | On the page (Ada Lovelace Hall, now 09:00): 11:00–12:00 showed **Available** before the click, with the generated explanation and with the simulated failure, and it stayed **Available** each time. With the failure ticked and the start changed to 10:30 (overlap) the status showed **Unavailable** before and after clicking "Explain availability". The status line never changed; only the box below it did. | pass | manual (on the page), plus the test `UI F2: an answer that contradicts the decision is replaced by the fallback and the decision is unchanged` |
 
 ### 6.2 The run after the feature
 
 The real output of `npx vitest run` with `explain.test.ts` in place (before the review fixes):
 
 ```text
-(paste here)
+RUN  v3.2.7 E:/Github/se-practice/week-11/app
+
+ ✓ src/booking.test.ts (23 tests) 8ms
+ ✓ src/explain.test.ts (12 tests) 71ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  19:10:59
+   Duration  1.19s (transform 167ms, setup 0ms, collect 225ms, tests 78ms, environment 0ms, prepare 274ms)
 ```
 
 ### 6.3 Screenshots
 
 | File | What it shows |
 | --- | --- |
-| `evidence/explain-available.png` | |
-| `evidence/explain-fallback.png` | |
+| `evidence/explain-available.png` | Ada Lovelace Hall, campus time 09:00, request 11:00–12:00: the green **Available** status line from the checker, the **Explain availability** button, and below it a dashed box labelled "Generated explanation (mock), not a booking decision" with the sentence "Ada Lovelace Hall is free from 11:00 to 12:00. The requested window meets every booking rule." |
+| `evidence/explain-fallback.png` | The same request with **Simulate API failure** ticked: the status line is still **Available**, and the dashed box is labelled "Rule-based fallback text (no model output), not a booking decision", showing "Ada Lovelace Hall is free from 11:00 to 12:00." and a note that the explanation service failed. |
 
 ---
 
