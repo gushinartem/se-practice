@@ -616,17 +616,85 @@ The real output of the **full** suite after both fixes: the old booking tests an
 together. Every test must pass.
 
 ```text
-(paste here)
+RUN  v3.2.7 E:/Github/se-practice/week-11/app
+
+ ✓ src/explain.fixes.test.ts (9 tests) 8ms
+   ✓ V1 F3: a reversed window with reason code available is rejected before the adapter is called 3ms
+   ✓ V1 F3: an equal start and end with reason code overlap is rejected 0ms
+   ✓ V1 F3: a reversed window with reason code invalid_time is still explained 1ms
+   ✓ V1 F3: a window that ends at 24:00 is still accepted 1ms
+   ✓ V2 F2: 'is booked' for an available verdict falls back 1ms
+   ✓ V2 F2: occupied, reserved, taken or in use for an available verdict fall back 1ms
+   ✓ V2 F2: open, vacant or bookable for an unavailable verdict fall back 1ms
+   ✓ V2 F2: a correct answer that says 'can be booked' for an available verdict is still accepted 0ms
+   ✓ V2 F2: correct answers that say 'not open' or 'not bookable' for an unavailable verdict are still accepted 0ms
+ ✓ src/booking.test.ts (23 tests) 7ms
+   ✓ AC1: interval bounds and start after now (6)
+     ✓ T02 AC1: starts now (540-570) is rejected 2ms
+     ✓ T03 AC1: zero duration (720-720) is rejected 0ms
+     ✓ T04 AC1: reversed interval (750-720) is rejected 0ms
+     ✓ T05 AC1: past the end of the day (1380-1441) is rejected 0ms
+     ✓ X1 AC1: first minute after now, touching the booking (541-600) is accepted 0ms
+     ✓ X2 AC1: ends exactly at the end of the day (1320-1440) is accepted 0ms
+   ✓ AC2: maximum 120 minutes (2)
+     ✓ T06 AC2: exactly 120 minutes (720-840) is accepted 0ms
+     ✓ T07 AC2: 121 minutes (720-841) is rejected 0ms
+   ✓ AC3: blocked room (2)
+     ✓ T13 AC3: blocked room (660-720) is rejected 0ms
+     ✓ B04 AC3: blocked room with no bookings (630-690) is rejected 0ms
+   ✓ AC4: overlap, touching allowed (10)
+     ✓ T01 AC4: touching after the booking (660-720) is accepted 0ms
+     ✓ T08 AC4: touching before the booking (570-600) is accepted 0ms
+     ✓ T09 AC4: partial overlap (630-690) is rejected 0ms
+     ✓ T10 AC4: interval contains the booking (570-690) is rejected 0ms
+     ✓ T11 AC4: interval inside the booking (615-645) is rejected 0ms
+     ✓ T12 AC4: identical interval (600-660) is rejected 0ms
+     ✓ T14 AC4: no bookings (630-690) is accepted 0ms
+     ✓ B01 AC4: overlaps only the second of two bookings (740-800) is rejected 0ms
+     ✓ B02 AC4: fits exactly between two bookings, touching both (660-700) is accepted 0ms
+     ✓ B03 AC4: overlaps the booking by one minute (659-661) is rejected 0ms
+   ✓ AC5: the decision does not change the booking data (2)
+     ✓ AC5: an Available request leaves the bookings unchanged 1ms
+     ✓ B05 AC5: an Unavailable request also leaves the bookings unchanged 0ms
+   ✓ R6: the UI can reach the end of the day (1)
+     ✓ R6 AC1: 24:00 is parsed as the end of the day (1440) and the slot 1320-1440 is accepted 0ms
+ ✓ src/explain.test.ts (12 tests) 66ms
+   ✓ E1 F2: an available request is explained as available 3ms
+   ✓ E2 F2: an overlapping request is explained as unavailable and mentions the overlap 1ms
+   ✓ E3 F2: a blocked room gives room_blocked and an explanation that says blocked 1ms
+   ✓ E4 F2: an invalid time (12:30-12:00) gives invalid_time 0ms
+   ✓ E5 F2: a past time (08:00-08:30 at 09:00) gives past_time 0ms
+   ✓ E6 F3: an empty room label is rejected before the adapter is called 1ms
+   ✓ E7 F3: a 500-character room label is rejected before the adapter is called 0ms
+   ✓ E8 F4: an adapter that never answers times out into the fallback 54ms
+   ✓ E9 F4: an adapter that throws gives the fallback 1ms
+   ✓ UI F2: an answer that contradicts the decision is replaced by the fallback and the decision is unchanged 2ms
+   ✓ F2: an answer that names a time that is not in the request is replaced by the fallback 0ms
+   ✓ F2: the mock explanation passes the output check for all six reason codes 1ms
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  19:41:18
+   Duration  981ms (transform 174ms, setup 0ms, collect 285ms, tests 82ms, environment 1ms, prepare 1.69s)
 ```
 
 ### 8.4 Ready for demonstration?
 
-**Ready:** yes / no
+**Ready:** yes
 
 **What remains unresolved:**
 
 <!-- Write below this line -->
 
+The prototype works with the mock adapter: all 44 tests pass (the 23 Week 10 booking tests, the 12 feature tests E1–E9 and extras, and the 9 fix tests), the status line always comes from `canBook`, the explanation is labelled as generated, and the fallback shows after a failure. These problems are known and left open:
+
+- **V6 (visible on the page):** for a blocked room, the mock and the fallback say "blocked for maintenance". The input does not say why a room is blocked, so this reason is invented. It is a small wording problem, but a student can see it. I would remove the words "for maintenance" before showing it to real users.
+- **V3:** the invented-time check does not catch malformed times such as `123:00`, and it cannot catch times written in other forms ("1030", "eleven o'clock").
+- **V4:** no test renders `App.tsx` (the project has no component-test library), so "the page keeps the decision" rests on my manual check and the module-level test.
+- **V5:** no explanation test builds a real `too_long` request through `availabilityReason`.
+- **Word lists cannot prove agreement.** The fix for V2 catches more contradictions, but a model can still write one the lists do not know. Agreement is only checked by words.
+- **No real model.** The prompt chosen in §5.4 (`SYSTEM_INSTRUCTION`) was tried in a chat, but there is no server-side adapter, so a missing key (F4) is covered by the fallback tests with a throwing adapter, not by a real model.
+- **Not checked:** AC6 on a phone-sized screen, and the reviewer's remaining points (its C6, the visible "Simulate API failure" checkbox, and H1, H2: whether `checkAvailability` or `parseHHMM` can disagree with the checker). I did not verify them, so they are not in the findings table.
 ---
 
 ## 9. Checks I am keeping as FAIL or ERROR
