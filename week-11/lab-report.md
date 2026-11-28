@@ -391,18 +391,116 @@ Where it ran, how you made sure it could not edit, and what you gave it (the dif
 
 <!-- Write below this line -->
 
+The reviewer was Claude Haiku 5.5 (effort: low) in a **fresh claude.ai web chat**, a different conversation from the one that built the feature. It could not edit my project: a web chat has no access to my repository, and it only read the files I uploaded. After the review, `git status --short` printed nothing.
+
+I gave it:
+
+- the diff of my change, `git diff ec575ed HEAD -- week-11/app` (the baseline commit against my last commit), uploaded as `week11-review.txt`; it includes `src/explain.test.ts`
+- the assignment `README.md`
+- `app/AGENTS.md`, the repository instructions (this project has one)
+- the acceptance criteria F1–F5 and AC1–AC6, written in the message
+
+My first attempt used a diff file that turned out to be 0 bytes. The reviewer reported that it was empty and made no findings, so I discarded that attempt and started a new chat with a diff of 871 lines. The answer below is from the second attempt. The reviewer says it did not run the tests, the build or the app.
+
 ### 7.2 The review prompt and the answer
 
 What you sent, exactly (the deck's prompt):
 
 ```text
-(paste here)
+Act as a read-only agentic code reviewer. Inspect the proposed diff in context, repository instructions, and tests. Review correctness, security, maintainability, and performance. For each issue, provide severity, affected file, evidence, reproduction or verification method, and a minimal recommendation. Do not edit files. Clearly distinguish confirmed findings from hypotheses.
+
+Attached: the diff of my change (week11-review.txt, taken against the baseline commit), the assignment README, and AGENTS.md (the repository instructions). The diff includes the new tests in src/explain.test.ts.
+
+Acceptance criteria to review against:
+F1 Existing availability and overlap rules remain unchanged.
+F2 The explanation agrees with the deterministic result; no invented booking details.
+F3 Empty, malformed or overly long input is rejected.
+F4 API timeout, error or unavailable key produces a safe fallback.
+F5 A user can distinguish generated explanation from confirmed booking status.
+AC1 Reject start >= end and requests in the past.
+AC2 Enforce the maximum allowed duration (120 minutes).
+AC3 Reject a blocked room.
+AC4 Reject overlaps; allow bookings that only touch at endpoints.
+AC5 Return Available / Unavailable without changing booking data.
+AC6 Preserve clear UI feedback on desktop and mobile.
 ```
 
 The reviewer's answer, pasted unedited:
 
 ```text
-(paste here)
+I'll read the diff and README from disk first, since only AGENTS.md is in context.
+
+The middle of the diff was truncated, so I'll read the missing section.
+
+## Review: Explain Availability change (read-only)
+
+**Scope:** I read the full 871-line diff, the README, and AGENTS.md. I did not run `npm test`, the build, or the app, and I did not edit anything. Every finding below comes from reading the code. Findings marked **Confirmed** are visible in the code. Their impact still needs the test run noted in each one. Items marked **Hypothesis** need the files or runs I did not have.
+
+**Overall:** No high-severity issues. The deterministic rules are preserved, and the model path cannot change the verdict. The two most important gaps are in the explanation validator, not in the booking rules.
+
+### Confirmed findings
+
+**C1. Medium. `src/explain.ts`, `validateInput` (F3).**
+- Evidence: `validateInput` checks each time's format and checks that `isAvailable` agrees with `reasonCode`. It never checks that `start < end`. Input `{start:"12:30", end:"12:00", isAvailable:true, reasonCode:"available"}` passes. The mock then produces "Room 101 is free from 12:30 to 12:00."
+- Verification: call `explainAvailability` with that input and `mockAdapter`. The expected result is an `ExplainInputError`. By reading, it currently resolves with `source: "adapter"`.
+- Impact: the page derives its input from `canBook`, so the UI cannot reach this. It is a gap in the module's input contract.
+- Recommendation: after the format checks, reject when `toMinutes(start) >= toMinutes(end)`. `toMinutes("24:00")` gives 1440, so the end-of-day case still works. Add a test titled `V1 F3: reversed window is rejected`.
+
+**C2. Medium. `src/explain.ts`, `checkOutput` (F2).**
+- Evidence: the agreement check is a word denylist. For an available verdict, `NEGATIVE_WORDS_RE` catches "unavailable", "blocked", "already booked", and similar words, but not a bare "booked", "occupied", "in use", "reserved", or "taken". For an unavailable verdict, `POSITIVE_WORDS_RE` does not catch "open", "vacant", or "bookable". Output "Room 101 is booked from 11:00 to 12:00." with `isAvailable: true` passes all checks.
+- Verification: a test with a stub adapter returning that sentence, expecting the fallback with `failure: "invalid_output"`. By reading, it returns `source: "adapter"`.
+- Impact: the current mock never produces these phrases, so the shipped page is not affected. The risk is with a real model. This is a limit of lexical checking.
+- Recommendation: add the missing words to both lists and add tests for each. Note in the report that a denylist cannot prove agreement.
+
+**C3. Low. `src/explain.ts`, `TIME_TOKEN_RE`.**
+- Evidence: `\b(\d{1,2}):(\d{2})\b` does not match inside longer digit runs. By regex reading, "123:00" yields no match, and "10:300" is not checked as an invented time. Other formats, such as "10.30", "1030 hrs", or "eleven o'clock", are not checked at all.
+- Recommendation: match `/\d+:\d+/g` and reject any token that is not exactly an allowed `HH:MM`. Note that the output check cannot cover every format of time.
+
+**C4. Low. `src/explain.test.ts`, test titled "UI F2".**
+- Evidence: the test calls the module directly. No test renders `App.tsx`, checks that the verdict is unchanged by the explanation, or checks the stale-result hiding.
+- Impact: the evidence overstates what is tested. The UI claims rest on screenshots and manual inspection.
+- Recommendation: rename the test to describe what it checks, for example "explainAvailability: contradictory output falls back". Add a component test or state the gap in the report.
+
+**C5. Low. `src/explain.test.ts`, coverage.**
+- Evidence: E1–E5 build inputs through `availabilityReason` and cover `available`, `overlap`, `room_blocked`, `invalid_time`, and `past_time`. No explanation test builds a `too_long` input through the deterministic code. The six-code test uses hand-written input at 11:00–12:00, which is not a real `too_long` case.
+- Recommendation: add an E-style test for a 150-minute request that checks `reasonCode === "too_long"` and that the explanation mentions the 120-minute limit.
+
+**C6. Info. `src/App.tsx`, "Simulate API failure" checkbox.**
+- Evidence: the checkbox and `failingAdapter` ship in the student-facing bundle.
+- Impact: the README asks for a fallback screenshot, so the control is probably intended. It is still visible to students.
+- Recommendation: label it as a demo control, or hide it behind a development flag once the screenshot is taken.
+
+### Hypotheses (not confirmed)
+
+- **H1.** `checkAvailability` in `utils/availability` (not in the diff) may duplicate the booking rules. If it does, the reasons list in `VerdictPanel` could disagree with `reasonCode`. Verify by comparing both on a grid of inputs.
+- **H2.** `parseHHMM` may return out-of-range values. If it does, `toHHMM` could produce "25:00", and the user would see the generic error. Verify with a few malformed time strings.
+- **H3.** No `npm test` output is in the diff, and AGENTS.md requires reporting the real result. Run the suite and paste the output.
+- **H4.** F4 includes "unavailable key", but there is no key or real adapter in this build, so that path is untested. This is an evidence gap, not a bug.
+- **H5.** The screenshots that show the label distinguishing generated text from the verdict (F5) were not attached, so I could not check them.
+
+### Checked and found OK
+
+- **F1 / AC1–AC4:** `availabilityReason` runs the checks in the same order as the old `canBook`. The NaN, range, `start >= end`, past, duration, blocked, and overlap checks are unchanged. Touching endpoints do not overlap. E1 covers the endpoint case.
+- **AC5:** `canBook` is pure. The explanation receives a frozen copy of the input. The bookings are read but never written.
+- **Decision source:** the verdict comes from `canBook` in one memo. `explainAvailability` returns text only.
+- **Timeout and cleanup:** the timer is cleared in `finally`, the abort fires on timeout, and the `timedOut` promise has a handler, so it raises no unhandled rejection.
+- **Stale responses:** `requestSeq` and the `requestKey` filter hide text from earlier inputs.
+- **XSS:** explanation text is rendered as plain text with no `dangerouslySetInnerHTML`.
+- **Secrets:** no key, token, or provider URL appears in `src/`.
+
+### Criteria coverage (by reading)
+
+| Criterion | Status |
+| --- | --- |
+| F1 | Pass |
+| F2 | Partial (C2, C5) |
+| F3 | Partial (C1, C3) |
+| F4 | Partial (H4) |
+| F5 | Likely pass, needs screenshot check (H5) |
+| AC1–AC5 | Pass |
+| AC6 | Not verified here (H5) |
+
+**Next steps, in order:** add the reversed-window test (C1) and the booked/open phrase test (C2) and see whether they fail before the fix. Then run `npm test` and paste the output. Then check H1 against `utils/availability`.
 ```
 
 ### 7.3 The findings, verified
@@ -413,9 +511,12 @@ At least **three**; at least **two** `confirmed`. **Category:** `correctness`, `
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | | | | | | | |
-| V2 | | | | | | | |
-| V3 | | | | | | | |
+| V1 | `validateInput` never checks `start < end`, so a reversed window with `reasonCode: available` is accepted and explained as "free from 12:30 to 12:00" (reviewer's C1, F3) | correctness | medium | `app/src/explain.ts` (`validateInput`) | A scratch Vitest test calling `explainAvailability` with start `12:30`, end `12:00`, `isAvailable: true`, `reasonCode: available` and `mockAdapter` expected a rejection. It failed: the promise resolved with `source: "adapter"` and the text "Room 101 is free from 12:30 to 12:00." | confirmed | reviewer |
+| V2 | The output check for agreement is a word list. "booked" for an available verdict and "open" for an unavailable verdict both pass (reviewer's C2, F2) | correctness | medium | `app/src/explain.ts` (`checkOutput`, `NEGATIVE_WORDS_RE`, `POSITIVE_WORDS_RE`) | Two scratch tests with a stub adapter: "Room 101 is booked from 11:00 to 12:00." with an available verdict, and "Room 101 is open from 10:30 to 11:30." with an overlap verdict. Both expected the fallback and both failed (`adapter` was returned). A control test with "is not available" passed, so the check works for the words it knows. | confirmed | reviewer |
+| V3 | The invented-time check misses times that are not 1–2 digits, such as `123:00` (reviewer's C3, F2) | correctness | low | `app/src/explain.ts` (`TIME_TOKEN_RE`) | A scratch test with the stub text "Room 101 is free from 11:00 to 12:00 until 123:00." expected the fallback. It failed: the answer was shown as `adapter` output. | confirmed | reviewer |
+| V4 | The test titled `UI F2` only calls the module, and no test renders `App.tsx`, so it does not prove the page keeps the decision (reviewer's C4) | tests | low | `app/src/explain.test.ts` (line 170) | I read the test: it calls `explainAvailability` and compares data. `findstr` on `package.json` finds no `testing-library` or `jsdom`, so there is no way to render the page in the suite. The page behaviour rests on my manual check (§6.1, UI row). | confirmed | reviewer |
+| V5 | No test builds a real `too_long` request through `availabilityReason`; the only `too_long` in `explain.test.ts` is a hand-written input in the six-code test (reviewer's C5) | tests | low | `app/src/explain.test.ts` | `findstr /n "too_long" src\explain.test.ts` prints one line (211), inside the six-code test. E1–E5 cover the other codes. | confirmed | reviewer |
+| V6 | The mock text and the fallback for `room_blocked` say "blocked for maintenance". The input only says the room is blocked, so the reason is invented (F2: no invented details), and it is shown to students on the page | correctness | low | `app/src/explain.ts` (`REASON_TEXT.room_blocked` line 141, `MOCK_TEXT.room_blocked` line 162) | `findstr /n /i "maintenance" src\explain.ts` shows both lines. Neither the contract nor the data says why a room is blocked, and the output check has no rule against it. | confirmed | me |
 
 ### 7.4 My own inspection, and the linter
 
@@ -423,6 +524,10 @@ What you checked by hand that the reviewer did not, and which of these findings 
 caught and which it could not:
 
 <!-- Write below this line -->
+
+**What I checked that the reviewer did not.** The reviewer says it ran nothing, so all its "Confirmed" labels were from reading. I reproduced V1, V2 and V3 with failing tests, and I checked V4 and V5 with file searches on my own code and `package.json`. The reviewer did not find V6: it rated the F2 behaviour as mostly fine, while the page shows "blocked for maintenance", a reason the input does not contain. I also compared the screenshots with F5 myself (the reviewer did not have them, its H5): the generated label and the status line are separate in both. I did not look at the reviewer's C6 (the "Simulate API failure" checkbox is visible to students) or its hypotheses H1–H5 beyond this, so they are not in the table.
+
+**The linter.** `npm run lint` (ESLint) is clean, and it caught none of V1–V6. They are about meaning, not syntax: a missing `start < end` comparison (V1), a word list that is too short (V2, V3), a sentence with an invented reason (V6) and what the tests cover (V4, V5). A rule-based linter cannot know the contract, so it needs context to see them. What ESLint did do is flag the control-character regex (`no-control-regex`) in `explain.ts`; the assistant silenced it with an `eslint-disable-next-line` comment, which is correct here because the regex is meant to reject control characters. The reviewer, which read the README and the contract, found V1–V5; a linter could not.
 
 ---
 
