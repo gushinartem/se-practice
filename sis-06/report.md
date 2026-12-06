@@ -241,6 +241,7 @@ Loaded without crash; tasks rendered=0; message=Saved tasks could not be loaded;
 The manual diff (Git commands are not run in this workflow):
 
 ```text
+- // Before the fix, there was no form-level invalid-event handler.
   }
 
 + form.addEventListener("invalid", (event) => {
@@ -341,19 +342,21 @@ I selected the code-based version. It passed all eight shared cases, including t
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | Finding 1: `String.length` counts UTF-16 code units, so 51 emoji are rejected despite being 51 code points. Findings 2 (malformed saved array crashes startup) and 3 (stale success after native required validation) were confirmed and fixed. |
+| Fixes | Finding 2: validate saved task record shapes and handle invalid storage without crashing (`code/app.js`). Finding 3: show a native required-field status message (`code/app.js`). Both were retested. |
+| Remaining limitations | Finding 1's Unicode character-count mismatch remains. Google Sheets T8 could not be run because formulas cannot reliably trigger or detect a service-side save failure. Sheet formulas are prefilled only through row 20. |
+| Residual security risks | Same-origin scripts can read browser local storage. The Sheet is cloud-hosted even though access is restricted to its owner. Use only fictional, non-sensitive tasks. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
+
+The selected code version passed T1–T8, and findings 2 and 3 were fixed and retested. Release is conditional because finding 1 remains: the title limit counts UTF-16 code units rather than user-perceived characters. Keep this demo to fictional, non-sensitive tasks and ordinary titles until the character-count rule is clarified and corrected.
 
 ---
 
@@ -367,7 +370,11 @@ I selected the code-based version. It passed all eight shared cases, including t
 
 <!-- Write your reflection below this line -->
 
+AI helped turn the contract into two working versions quickly, but its output still needed checking. The first implementation passed normal and boundary cases, yet review uncovered malformed saved data that could crash startup and a stale success message after native required validation blocked submission. I reproduced the storage case with a `[null]` saved value and tested T7 after a successful add; both were fixed and rerun. I also checked a markup title in the browser: it appeared as text and no script dialog opened, so the review’s possible XSS finding was unsupported. The reviewer’s concern about title length was real for emoji because JavaScript counts UTF-16 units; it remains a limitation. The browser version passed all eight shared cases. Sheets passed seven; formulas cannot reproduce a real service-side save failure, so I did not count T8 as a pass. I chose the code version because it expresses the failure behavior, keeps logic in editable files, and can be versioned as ordinary source. Next time I would define Unicode character counting and add a small automated regression command before comparing implementations. The 180-minute phase split here is estimated; I recorded only a total afterward.
+
 **Next improvement:**
+
+Define Unicode title-length behavior and add an automated regression command before the next comparison.
 
 ---
 
@@ -379,25 +386,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT (Codex), 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Implement the Task 1 contract as a simple dependency-free browser app, with validation, core logic, and user-facing output kept separate. |
+| Output I used | `code/validate.js`, `code/logic.js`, `code/app.js`, `code/index.html`, and `code/README.md`; a browser form that stores accepted tasks in local storage. |
+| Problems I found in it | The first date round-trip check depended on UTC; I changed it to compare local calendar components. Read-only review later found saved-record shape handling and stale native-validation feedback; both were fixed. The title-length implementation still counts UTF-16 units. |
+| Changes I made | Corrected the calendar-date check; added saved-task shape validation and native `invalid` feedback handling; used `textContent` for task titles. |
+| Verification sources | Browser demo in `evidence/code-task-added.png`; Node checks for T1–T8 and `[null]` storage; browser retest of T7; §5 and §7.2. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT (Codex), 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | The exact read-only review prompt is in §6.1; it asks for correctness, security, maintainability, testing, and failure-handling candidates and forbids file edits. |
+| Output I used | The six candidate findings and the unedited review answer in §6.1. |
+| Problems I found in it | The possible XSS claim was unsupported because the renderer uses `textContent`. The same-origin storage concern is plausible but this app stores only fictional data. The Unicode length concern was confirmed and remains unresolved. |
+| Changes I made | Fixed findings 2 and 3 in separate commits; did not change files for the unsupported XSS claim. |
+| Verification sources | `code/app.js`, `code/validate.js`, T7 browser retest, `[null]` storage reproducer, and common tests T1–T8. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -405,4 +412,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| None | The latest `python tests/check_sis.py --json` run reports 22 PASS, 0 FAIL, and 0 ERROR. |
