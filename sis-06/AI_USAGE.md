@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | code-based implementation (Task 2) | |
+| ChatGPT (Codex) | not displayed | code-based implementation (Task 2) | `code/` |
 | | | read-only code review (Task 5) | none — "do not modify files" |
 | | | | |
 

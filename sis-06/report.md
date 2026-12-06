@@ -18,9 +18,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Starting version (`new`, or the commit hash of the unchanged starting version) | new |
 | Code-based stack (language, framework) | JavaScript, plain HTML/CSS/JS in a browser |
 | Low-code platform and plan | Google Sheets, free Google account (planned; verify on use) |
-| Assistant (tool) | ChatGPT |
+| Assistant (tool) | ChatGPT (Codex) |
 | Exact model (with its version, or `not displayed`) | not displayed |
-| Environment (OS, browser, editor, runtime versions) | Windows; browser/editor/runtime versions not yet recorded. |
+| Environment (OS, browser, editor, runtime versions) | Windows 10.0.19045; ChatGPT in-app browser (version not displayed); VS Code 1.148.0; Node.js v24.22.0; Python 3.14.7. |
 
 ---
 
@@ -73,21 +73,23 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `code/validate.js`: `validateTask` | Trims and checks title length; strictly checks calendar date and rejects past dates. |
+| Core logic | `code/logic.js`: `addTask` | Adds one valid task and handles a storage callback failure without claiming success. |
+| User-facing output | `code/app.js`, `code/index.html` | Renders accepted tasks as text, shows feedback, and saves to browser local storage. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+python -m http.server 8000
 ```
 
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+
+`evidence/code-task-added.png` shows the browser app after adding the fictional task “Read chapter” with a due date of 2026-12-06.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -96,9 +98,9 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Asked for the simplest browser implementation of the Task 1 contract with validation, core logic, and display separated. | Kept the app dependency-free and aligned it with the defined contract. |
+| 2 | edit | Added a strict local-calendar date check and made persistence injectable in the core logic. | This avoids accepting impossible dates and allows a real save-error path. |
+| 3 | decision | Used local storage and safe `textContent` rendering for a single-user demo. | It provides persistence without accounts, a server database, or HTML injection. |
 
 ---
 
