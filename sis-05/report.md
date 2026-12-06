@@ -249,26 +249,26 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command | yes | `project/package.json` defines `npm test`; it runs eight tests in `tests.cjs`. |
+| 1b | Lint or type check | yes | `npm run lint` runs `node --check` on all three JavaScript modules; passed. |
+| 1c | Build or run from a clean copy | yes | `npm run build` checks the static files and `npm start` serves the app; both worked without installed third-party packages. |
+| 1d | Pinned dependencies | yes | `package.json` declares no third-party dependencies, so none need pinning. |
+| 2a | README accurate | yes | `project/README.md` commands `npm test`, `npm run lint`, `npm run build` and `npm start` were run successfully; the server returned HTTP 200. |
+| 2b | Reproducible setup | yes | README names Node.js and Python 3, states no packages need installing, and gives the commands from the project directory. |
+| 2c | `AGENTS.md` with safe commands and forbidden actions | yes | `project/AGENTS.md` has all seven required headings, working commands and the four forbidden actions. |
+| 3a | CI | no | No CI workflow or push-triggered checks are present under `project/`. |
+| 3b | Logging an agent can read | yes | `validation.js` returns reason codes and readable messages; `ui.js:11-13` displays them, and Node test failures print to the terminal. |
+| 3c | Security safeguards | yes | `validation.js` checks time/duration input and `ui.js:11-13` uses `textContent`; there are no third-party packages. No secret scanner is configured. |
+| 3d | Review gate before merge | no | `AGENTS.md` requires review for dependency changes but does not require human approval before merge. |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 2
 
 **Missing evidence for the next level:**
 
 <!-- Name the rows and what would have to exist. -->
--
+- Row 3a needs a CI workflow that runs the test, lint and build checks on every push. Row 3d needs an explicit repository or AGENTS.md rule requiring human approval before merge. Secret scanning and dependency auditing would also add stronger evidence for row 3c.
 
 ---
 
