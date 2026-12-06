@@ -305,10 +305,12 @@ The coding assistant could read and change project files and run local commands.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 15 | 15 |
+| Implementation | 35 | 35 |
+| Debugging | 20 | 15 |
+| Testing | 20 | 25 |
+
+The student supplied a total of 180 minutes and asked me to allocate it across these phases. The split above is an estimate; phase-by-phase stopwatch times were not recorded.
 
 ### 8.2 Comparison matrix
 
@@ -316,18 +318,20 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 7/8 | §5: code passed T1–T8; Sheets passed T1–T7, with T8 `NOT RUN`. |
+| Customization | Validation and task logic can be changed separately in JavaScript. | Formula rules can be edited in the sheet; prefilled status formulas cover rows 2–20. | `code/validate.js`, `code/logic.js`; `lowcode/README.md` documents formula range. |
+| Maintainability | Three small source files separate validation, logic, and UI; no third-party packages. | Formula is repeated down the rows; CSV export loses formulas, so the private live sheet is the rule source. | §3.1; `lowcode/README.md`; exported CSV. |
+| Security controls | Uses `textContent`, validates inputs and stored task shapes; browser local storage is readable by same-origin scripts. | Sheet access is restricted to its owner; formula-only design cannot verify service-side write failure. | §7.2; app source; inspected Google sharing panel; T8. |
+| Portability / versioning | HTML/JS files can run locally and be versioned as source. | The working configuration is in a private Google Sheet; CSV preserves results but not the formulas. | `code/README.md`; `lowcode/README.md`; CSV export. |
+| Cost | No paid service or third-party dependency is required for the local demo. | Used an existing free Google account; no subscription was purchased. | `code/README.md`; §4.1. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+
+I selected the code-based version. It passed all eight shared cases, including the storage-error case; Google Sheets passed seven and could not faithfully run T8. The code keeps validation, task logic, and display in separate files, safely renders titles as text, and can be versioned as ordinary source files. The Sheet is useful for quick formula-driven lists, but this feature needs a clear save-failure result and a portable record of its rules.
 
 ---
 
