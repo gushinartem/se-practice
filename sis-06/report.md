@@ -170,16 +170,25 @@ How you made sure the assistant made no automatic changes, and what it was given
 
 <!-- Write below this line -->
 
+I reviewed the five code files in this chat in read-only mode and did not ask for or apply edits during the review. SHA-256 hashes of `code/validate.js`, `code/logic.js`, `code/app.js`, `code/index.html` and `code/README.md` were identical before and after. I did not run `git status` because my workflow explicitly forbids all Git commands.
+
 What you sent, exactly:
 
 ```text
-(paste here)
+Review the files in code/ without making any automatic changes. You may not modify files. Evaluate correctness, security, maintainability, testing and failure handling. List candidate findings with the relevant file and code location, the condition that triggers each one, its impact, and a concrete way to verify it. Do not assume a suspected issue is real; mark uncertain points for independent verification.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+Read-only candidate review:
+
+1. Correctness: `code/validate.js` uses `cleanTitle.length` for the 100-character limit. JavaScript counts UTF-16 code units, so a title containing 51 emoji may be rejected even though it has only 51 visible Unicode characters. Check with a non-BMP title.
+2. Failure handling: `code/app.js` checks that parsed saved data is an array but not that its entries are valid task objects. `render()` dereferences `task.title`; a stored array such as `[null]` may stop the app at startup. Try that stored value.
+3. Failure handling: the form's `required` fields can block the submit event before the handler updates `#message`. After a successful submission, omit the date and check whether the previous success message remains beside the browser's required-field prompt.
+4. Security: check whether a title containing markup could execute when displayed. If the renderer inserts it as HTML, this could be stored XSS; verify the DOM-writing method.
+5. Security: tasks are saved in `localStorage`, which other scripts running on the same origin can read. This matters if users put sensitive information in task titles; check the scope and data sensitivity.
+6. Testing: `code/README.md` only documents starting the server, and there is no automated code test command or test file under `code/`. The manual common cases should be kept reproducible and compared with the report.
 ```
 
 ### 6.2 The findings, investigated
@@ -190,11 +199,12 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Title limit may reject short emoji titles | correctness | Ran the validator with 51 emoji | confirmed | `code/validate.js:5` rejects it although it contains 51 Unicode code points; the stated limit is 100 characters. |
+| 2 | Malformed saved array entry can crash startup | failure handling | Ran `code/app.js` with local storage value `[null]` and a minimal DOM stub | confirmed | `code/app.js:11,17-22` accepted the array then threw `TypeError: Cannot read properties of null (reading 'title')`. |
+| 3 | A stale success message remains when native required validation blocks submit | failure handling | Repeated T7 after a successful add in the browser | confirmed | `code/index.html:29-31` uses `required`; `code/app.js:26-34` updates the message only on `submit`. The browser showed “Please fill out this field.” while the prior “Added” message remained. |
+| 4 | A markup title can execute as HTML in the task list | security | Opened the task rendering code | unsupported | `code/app.js:21` assigns the title through `textContent`, not an HTML parser. |
+| 5 | Task titles are not isolated from other same-origin scripts | security | Opened the persistence reads and writes | plausible | `code/app.js:9,31` stores titles in same-origin `localStorage`; no malicious same-origin script is part of this app, and the data is fictional. |
+| 6 | No automated code test command is documented | testing | Opened `code/README.md` and listed `code/` and `tests/` | confirmed | `code/README.md` has no test command; `code/` contains no test runner. The required manual suite is recorded in T1–T8. |
 
 ### 6.3 The first fix
 

@@ -7,14 +7,13 @@ including anything an AI tool produced.
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
 | ChatGPT (Codex) | not displayed | code-based implementation (Task 2) | `report.md`, `code/`, `evidence/code-task-added.png` |
-| | | read-only code review (Task 5) | none — "do not modify files" |
+| ChatGPT (Codex) | not displayed | read-only code review (Task 5) | none — read-only review |
 | ChatGPT (Codex) | not displayed | Google Sheets setup and formula configuration (Task 3) | `lowcode/` |
 
 **The low-code platform's built-in AI:** not used.
 <!-- Say what it generated, and what you changed afterwards. -->
 
-**The code review ran in a mode where the assistant could not modify files, and `git status`
-showed no change afterwards:** yes / no
+**Read-only review and change check:** review made no code edits; `git status` was not run because Git commands are forbidden in this workflow. The code file SHA-256 hashes matched before and after.
 
 **Every finding in report.md §6.2 was labelled after I opened the file or ran the case myself:** yes / no
 
