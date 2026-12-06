@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
 **Name:** Artem Guchshin
-**Group:** Monday 16-19 (24B031011)
+**Group:** Monday 16-19
 **Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
@@ -478,7 +478,8 @@ Static app files are present; no compilation is required.
 > start
 > python -m http.server 8000
 
-GET http://127.0.0.1:8000/ returned HTTP 200.
+> (Invoke-WebRequest -Uri 'http://127.0.0.1:8000/' -UseBasicParsing).StatusCode
+200
 ```
 
 Tests and checks I did not run, and why:
@@ -537,7 +538,9 @@ The final test run passed all 10 tests, including `test_R1_null_request_returns_
      eval on the shares field, was right: test_R1 failed before the fix. Its claim that the tests
      were flaky was unsupported: ten runs, ten passes." -->
 
-<!-- Write your reflection below this line -->
+I used the Codex desktop assistant; the exact model was not displayed. It received the SIS README and report template, the copied Week 12 app, the baseline hash, and the test and configuration files. I pasted the relevant `AGENTS.md` rules into chat after creating that file, so the assistant did not load it automatically. A useful suggestion was to check the public validation function with a null request. I reproduced the `TypeError`, then saw the new test fail before the guard and pass after it. The review also led me to test a boolean duration: JavaScript converted `true` to 1, and the availability function approved the request. Two weak suggestions were a possible HTML injection issue and a missing dependency lockfile. The UI writes with `textContent`, and `package.json` contains no third-party dependencies, so I marked those unsupported.
+
+I checked the source locations, compared SHA-256 hashes before and after the read-only review, and recorded actual test, lint, build and server output. The two regression tests changed the risks from confirmed defects to lower residual risks; all ten tests now pass. `AGENTS.md` helped keep command names and forbidden actions visible, although I had to paste its instructions into chat. Next I would add a browser-level test, CI on each push, a human merge gate and secret scanning. The release is conditional because those controls and direct browser form verification are still missing.
 
 ---
 
