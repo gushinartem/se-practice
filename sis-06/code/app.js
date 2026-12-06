@@ -8,8 +8,12 @@
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored) tasks = JSON.parse(stored);
-    if (!Array.isArray(tasks)) tasks = [];
+    if (!Array.isArray(tasks) || tasks.some((task) =>
+      !task || typeof task.title !== "string" || typeof task.dueDate !== "string")) {
+      throw new Error("Saved task data has an invalid shape.");
+    }
   } catch {
+    tasks = [];
     message.textContent = "Saved tasks could not be loaded; new tasks may still be added for this session.";
     message.dataset.kind = "error";
   }

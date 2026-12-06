@@ -208,20 +208,28 @@ evidence names a file in `code/` or a test case (T1…).
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #2
 
-**What I changed, and why:**
+**What I changed, and why:** I validate that saved JSON is an array of task objects with string titles and due dates before rendering. Invalid saved data now shows the existing load-error message and starts with an empty in-memory list instead of crashing.
 
-The diff (`git diff`), or `not feasible` and why:
+The manual diff (Git commands are not run in this workflow):
 
 ```text
-(paste here)
+if (stored) tasks = JSON.parse(stored);
+- if (!Array.isArray(tasks)) tasks = [];
++ if (!Array.isArray(tasks) || tasks.some((task) =>
++   !task || typeof task.title !== "string" || typeof task.dueDate !== "string")) {
++   throw new Error("Saved task data has an invalid shape.");
++ }
+  } catch {
++   tasks = [];
+    message.textContent = "Saved tasks could not be loaded; new tasks may still be added for this session.";
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+Loaded without crash; tasks rendered=0; message=Saved tasks could not be loaded; new tasks may still be added for this session.
 ```
 
 ### 6.4 The second fix
