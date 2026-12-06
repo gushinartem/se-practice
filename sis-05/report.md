@@ -504,24 +504,24 @@ The input guard and duration type check preserve normal browser form values and 
 
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | Add a small, dependency-free UI smoke test that submits a valid form request and checks the visible result fields, reducing R3. Do not change booking rules. |
+| Isolation (branch or worktree) | Use a dedicated branch and worktree from the reviewed commit; keep it separate from the main working copy. |
+| Allowed files | `project/tests.cjs` only. Request approval before changing any other file. |
+| Commands | `npm test`, `npm run lint`, `npm run build`; `npm start` only if a manual browser check is needed. |
+| Time limit | 30 minutes; stop and report blockers when the limit is reached. |
+| Prohibited operations | Do not add dependencies, access the network, include real secrets/personal data, change booking rules, delete files, deploy, commit, push or merge. |
+| Required artifacts | Short change summary, unified diff, test log, lint/build results, and notes on remaining risks or failed checks. |
+| Human approval, failure and rollback | Student reviews the diff and logs before applying or merging. On failure, stop and preserve the isolated branch and artifacts; ask the student to decide whether to revise or discard the worktree. Never merge automatically. |
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
+**Decision:** CONDITIONAL
 
 <!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
      Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
      risk IDs. -->
 
-<!-- Write your justification below this line -->
+The final test run passed all 10 tests, including `test_R1_null_request_returns_invalid_time` and `test_R2_boolean_duration_is_invalid`; `npm run lint` and `npm run build` passed, and `npm start` served HTTP 200. R1 and R2 were confirmed at score 4 before mitigation and now score 2 each, supported by tests that failed before their fixes. The remaining confirmed risks are R3 (no automated browser-form test, score 2), R4 (no CI, score 2), and R5 (no secret scanner, score 3). Readiness is Level 2: Levels 1 and 2 meet the 80% threshold, while Level 3 has only 2 of 4 rows. Keep release limited to the local fictional demo under the student’s review, with no real credentials or production deployment. The student owns the remaining UI check and safeguards, so this decision is conditional.
 
 ---
 
