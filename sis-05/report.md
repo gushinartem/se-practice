@@ -103,9 +103,9 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | `project/AGENTS.md` |
+| Created or improved? | Created for this assignment. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | No, I pasted the relevant instructions into this conversation because the file was created during the task. |
 
 ### 3.2 What it covers
 
@@ -113,13 +113,13 @@ Where each topic is in the file (the heading, or the line).
 
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | `## Purpose` |
+| Architecture | `## Architecture` |
+| Setup | `## Setup` |
+| Safe commands | `## Safe Commands` |
+| Coding conventions | `## Coding Conventions` |
+| Test expectations | `## Test Expectations` |
+| Forbidden actions | `## Forbidden Actions` |
 
 ---
 

@@ -2,17 +2,25 @@
 
 A small browser app that checks whether a proposed booking for fictional Room A-101 is available against two fixed bookings.
 
-## Requirements
+## Setup
 
 - Node.js for the automated tests.
-- Python 3 for the optional local web server.
+- Python 3 for the local web server.
+- No third-party packages need to be installed.
 
 ## Test
 
 From this directory, run:
 
 ```sh
-node --test tests.cjs
+npm test
+```
+
+## Lint and build check
+
+```sh
+npm run lint
+npm run build
 ```
 
 ## Run
@@ -20,7 +28,7 @@ node --test tests.cjs
 From this directory, start a local server:
 
 ```sh
-python -m http.server 8000
+npm start
 ```
 
 Then open `http://localhost:8000/` in a browser. Enter a future start time and a duration, then choose **Check availability**.
