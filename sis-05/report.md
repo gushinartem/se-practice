@@ -1,8 +1,8 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Artem Guchshin
+**Group:** Monday 16-19 (24B031011)
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Smart Campus Room Availability Checker — checks a proposed booking for fictional Room A-101 against fixed bookings. |
+| Language and stack | JavaScript, HTML and CSS; Node.js built-in test runner; Python standard-library HTTP server. |
+| Where it comes from (my own / Smart Campus / other: say what) | Other: my Week 12 coursework app, copied unchanged as the baseline. |
+| Baseline commit — the project brought in unchanged (§3 of the README) | `985412a` |
+| Assistant (tool) | Codex desktop assistant |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | My computer, in PowerShell from `sis-05/project/`. |
 
 ---
 
@@ -31,11 +31,11 @@ Real paths in `project/`.
 
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | `project/index.html` is the browser entry point and loads the three JavaScript files. |
+| Modules | `project/validation.js` parses and validates time/duration; `project/availability.js` applies booking, blocked-room and overlap rules; `project/ui.js` handles form submission and renders the result. |
+| Dependencies (and where they are declared) | No third-party dependencies. Tests use Node's built-in `node:test` and `node:assert/strict`; there is no package manifest. |
+| Tests | `project/tests.cjs` contains eight automated cases, T1–T8. |
+| Build / run scripts | No build script. `project/README.md` documents `node --test tests.cjs` and `python -m http.server 8000` for local browser use. |
 
 ### 2.2 Commands
 
@@ -44,16 +44,32 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| `node --test tests.cjs` | test | yes | pass | 8 tests passed, 0 failed (output below). |
+| `npm run lint` | lint | no | missing | No `package.json` or linter configuration in `project/`. |
+| `npm run build` | build | no | missing | No build script or `package.json` in `project/`. |
+| `python -m http.server 8000` | run | yes | pass | Started the local server; `Invoke-WebRequest http://127.0.0.1:8000/` returned HTTP 200. |
 
 ### 2.3 Baseline output
 
 The **real** output of the baseline test run (or of running the program, if there were no tests):
 
 ```text
-(paste here)
+✔ T1: a free interval is available (1.5859ms)
+✔ T2: an overlapping interval is unavailable (0.24ms)
+✔ T3: a blocked room is unavailable (0.1514ms)
+✔ T4: zero duration is invalid (1.0988ms)
+✔ T5: a duration over 120 minutes is too long (0.1909ms)
+✔ T6: a past start is rejected (0.1708ms)
+✔ T7: an interval touching B2 does not overlap (0.1585ms)
+✔ T8: checks do not mutate the fixed bookings (1.4107ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.5043
 ```
 
 ### 2.4 Weaknesses and missing checks
@@ -63,9 +79,9 @@ it) or `assumption` (not yet shown).
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | There is no configured linter or build check. | `project/` has no `package.json`, linter config or build config; `npm run lint` and `npm run build` are missing. | fact |
+| 2 | The automated tests cover the rules module, but do not exercise browser form wiring or rendered output. | `project/tests.cjs:1-3` imports only `availability.js`; UI submission is in `project/ui.js:3-13`. | fact |
+| 3 | There is no CI workflow to rerun checks on pushes. | No workflow/configuration files are present in `project/`; its files are the app, test and README listed in §2.1. | fact |
 
 ### 2.5 Acceptance criteria
 
@@ -73,9 +89,11 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | A future free interval returns `isAvailable: true` and `available`. | T1 in `node --test tests.cjs`. |
+| AC2 | An interval overlapping B1 returns `overlap`; an interval touching B2's start remains available. | T2 and T7 in `node --test tests.cjs`. |
+| AC3 | Blocked rooms, zero duration, durations over 120 minutes, and past starts retain their specific reason codes. | T3–T6 in `node --test tests.cjs`. |
+| AC4 | Availability checks never mutate the fixed B1/B2 bookings. | T8 in `node --test tests.cjs`. |
+| AC5 | The browser form keeps its time, duration and blocked inputs and displays the result in the output/message fields. | Serve `project/` with `python -m http.server 8000`, submit a free slot in a browser, and inspect the visible result fields. |
 
 ---
 
