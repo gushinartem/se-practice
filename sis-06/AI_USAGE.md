@@ -6,11 +6,11 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT (Codex) | not displayed | code-based implementation (Task 2) | `code/` |
+| ChatGPT (Codex) | not displayed | code-based implementation (Task 2) | `report.md`, `code/`, `evidence/code-task-added.png` |
 | | | read-only code review (Task 5) | none — "do not modify files" |
-| | | | |
+| ChatGPT (Codex) | not displayed | Google Sheets setup and formula configuration (Task 3) | `report.md`, `lowcode/`, `evidence/lowcode-*.png` |
 
-**The low-code platform's built-in AI:** not used / used for:
+**The low-code platform's built-in AI:** not used.
 <!-- Say what it generated, and what you changed afterwards. -->
 
 **The code review ran in a mode where the assistant could not modify files, and `git status`

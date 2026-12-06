@@ -110,10 +110,10 @@ python -m http.server 8000
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets |
+| Plan (`free` and its name) | free Google account |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `DueDate Task List - SIS 06.csv`; live sheet link and export notes in `lowcode/README.md` |
 
 ### 4.2 Configuration
 
@@ -121,22 +121,25 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | One title per row in column A and a date in column B; the sample uses a real date value. |
+| Rules | Column C checks trimmed title is 1–100 characters; rejects an empty, non-date, or past due date. It reports a row as added only after all checks pass. |
+| Outputs | Column C shows `Added: <title> - due <date>` or a specific title/date error. Rows 2–20 have a status formula prefilled. |
+| Sample data | Row 2 is the valid “Read chapter” example; row 3 is a blank title; row 4 is the past-date “Submit lab” example. Rows 5–6 demonstrate impossible and missing dates. |
+| Expressions | A per-row `IF` formula combines `TRIM`, `LEN`, `ISNUMBER`, `TODAY` and `TEXT`; see formula screenshot and live sheet link in `lowcode/README.md`. |
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| CSV export contains calculated values and does not preserve formulas. | The private live sheet is the formula source; `lowcode/README.md` links it and the formula screen is in `evidence/lowcode-rules-formula.png`. |
+| A formula-only sheet cannot reliably detect a Google service-side write failure or guarantee a failed write was not saved. | No formula workaround was used; Task T8 is not runnable faithfully in this platform and is labelled incomplete below. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
+
+Incomplete: the sheet cannot expose a reliable service-side save-failure outcome using formulas alone. This behavior is not mocked; T8 will be marked `NOT RUN` for low-code with this reason. The formula does not update automatically below row 20 unless copied down.
 
 ---
 

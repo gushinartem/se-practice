@@ -1,0 +1,6 @@
+Task title,Due date,Result
+Read chapter,2026-12-06,Added: Read chapter - due 2026-12-06
+   ,2026-12-06,ERROR: title must be 1-100 characters
+Submit lab,2026-12-05,ERROR: due date cannot be in the past
+Impossible date,2026-02-30,ERROR: enter a real date
+No due date,,ERROR: enter a due date
