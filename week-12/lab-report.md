@@ -271,25 +271,27 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | not recorded | not recorded |
+| Implementation | not recorded | not recorded |
+| Debugging | not recorded | not recorded |
+| Testing | not recorded | not recorded |
+
+I estimate that the work took about 180 minutes total across both builds. I did not record a build-by-build or phase-by-phase split, so these totals cannot support a measured speed comparison.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 known | 0 known |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Review source changes directly and rerun `node --test app/tests.cjs`. | Review the visual editor and JavaScript Object, then rerun the T1–T8 cases; inspect the exported JSON for the saved configuration. |
+| How it is exported | The HTML, JavaScript and test files are already in `app/`. | Use Appsmith's Export application action to create `lowcode/appsmith-export.json`. |
+| How it is version-controlled | Commit the readable project source and tests in Git. | Commit the exported JSON in Git; visual edits are reviewed in Appsmith and JSON changes can be compared, though the export is less direct to review than source files. |
 
 ### 7.4 Measured or impression
 
@@ -297,8 +299,9 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Both builds passed 8 of 8 acceptance tests, according to §6. | measured |
+| The code build's separated source files were easier for me to inspect than the Appsmith editor configuration. | impression |
+| The work took about 180 minutes overall, estimated retrospectively without phase or build timings. | impression |
 
 ---
 
