@@ -265,10 +265,10 @@ Browser retest: after a successful add, submitting with the due date empty showe
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | Fictional task titles and due dates in browser local storage and the private Google Sheet; task-list integrity and availability. No credentials or sensitive records are intended. |
+| Trust boundaries | User input crosses into browser validation and local storage; sheet entries are processed by formulas inside the Google account. Same-origin scripts can access local storage; Sheet access is controlled by Google sharing settings. |
+| Attack surfaces | Title and date inputs, stored JSON, DOM rendering, spreadsheet cells/formulas, CSV export, and the Sheet sharing setting. |
+| Likely misuse | Enter markup or oversized/invalid values; alter saved JSON; put sensitive real records in a demo; or accidentally enable broad Sheet sharing. |
 
 ### 7.2 Inspection
 
@@ -276,24 +276,26 @@ Browser retest: after a successful add, submitting with the due date empty showe
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | Checked `code/validate.js`, `code/app.js`, and the title/date form; also inspected the Sheet formula results. | ok | Empty/long titles and malformed, missing, and past dates produce errors; accepted task text is rendered via `textContent`. The app rejects malformed saved task entries. |
+| Injection or XSS | Submitted `<img src=x onerror=alert(1)>` to the local app and inspected the DOM-writing code. | ok | The title appeared literally in the task list, no JavaScript dialog appeared, and `code/app.js:30` uses `textContent`. |
+| Permissions | Inspected the static app and the Sheet's sharing dialog. | ok | The app has no multi-user account model; the spreadsheet's sharing panel listed only its owner. |
+| Public sharing | Read the Google Sheet sharing panel without changing settings. | ok | General access was “Restricted”; the panel said only users with access can open the link. |
+| Secrets | Searched `code/` and `lowcode/` for API keys, passwords, tokens, client secrets, and authorization strings. | ok | No matches; the code has no external API calls or credential files. |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Read source code for unsafe input/output patterns before execution. | Inspected `code/` and searched for `innerHTML`, `outerHTML`, `eval`, `document.write`, `fetch`, and `XMLHttpRequest`; task output uses `textContent`. | No unsafe rendering or dynamic-code pattern found in the app source. |
+| DAST | Ran the app and supplied hostile or invalid inputs to observe runtime behavior. | Tested only `http://localhost:8000`: markup title, a 10,000-character title, and `-1` as a due-date value through validation. | Markup remained literal with no dialog; oversized title was rejected; `-1` returned `Enter a valid due date.` |
+| SCA | Checked third-party package dependencies for known vulnerable versions. | Not applicable to the code app: no package manifest or third-party dependencies are present. | n/a — the app uses browser APIs only; the low-code service itself is hosted by Google and was not scanned. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
      user types could reach a model as instructions. Write below this line -->
+
+The coding assistant could read and change project files and run local commands. The Task 5 review was explicitly read-only and code hashes matched before and after. Browser inputs are stored in local storage or the private Sheet; no LLM or API receives them. If an AI feature is added later, task text must be treated as untrusted data rather than model instructions.
 
 ---
 
