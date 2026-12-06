@@ -1,0 +1,67 @@
+# sis-06/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "sis-06"            # do not edit
+
+student:
+  name: "Artem Guchshin"        # as in the university register
+  student_id: "24B031011"
+  group: "Monday 16-19"
+  github: "gushinartem"
+
+assistant:
+  tool: "ChatGPT"
+  model: "not displayed"
+
+app:                            # exactly as in report.md section 1
+  name: "DueDate Task List"
+  language: "javascript"
+  lowcode_platform: "Google Sheets"
+  starting_version: "new"
+
+counts:                         # the checker prints these under --json "measured"
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 7
+  findings: 6
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:                        # from your LAST run of python tests/check_sis.py
+  pass: 22
+  fail: 0
+  error: 0
+  commit: "c283b28"
+  known_fails: []
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: a test case (T1...),
+  # an acceptance criterion (AC1-AC6), a finding (finding 1...), or a file.
+  # Worthless:        "The AI found some issues that were not real"
+  # Worth everything: "finding 1: code/validate.js accepted seats=2.5; T5 failed before the fix - confirmed"
+  - "finding 1: code/validate.js rejects 51 emoji under the 100-character limit because JavaScript counts UTF-16 units; confirmed, unresolved."
+  - "finding 2: code/app.js previously crashed on [null] in saved tasks; shape validation was added and the startup reproducer passed."
+  - "finding 3: T7 previously left stale success text after native required validation; the invalid-event message fix passed browser retest."
+
+honesty:
+  tests_written_first:   yes       # yes | no   section 5 was written before either version was built
+  review_was_read_only:     yes    # yes | no   the Task 5 review modified nothing
+  simulated_never_passed:      yes # yes | no   no simulated or mocked result is counted as PASS
+  only_own_systems_tested: yes     # yes | no   every scan and runtime check targeted my own app only
+  runs_unedited:           yes     # yes | no   every output in report.md is pasted from a real run
+  no_secrets_or_personal_data:  yes # yes | no   nothing real in sis-06/
+  ai_usage_disclosed:   yes        # yes | no   AI_USAGE.md and section 11 are complete

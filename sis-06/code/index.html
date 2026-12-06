@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DueDate Task List</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172b4d; background: #f3f6fb; }
+    body { margin: 0; padding: 3rem 1rem; }
+    main { max-width: 38rem; margin: auto; padding: 2rem; background: white; border: 1px solid #dce3ee; border-radius: 1rem; box-shadow: 0 1rem 3rem #172b4d12; }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    p { color: #52627a; }
+    form { display: grid; gap: .8rem; }
+    label { font-weight: 650; }
+    input, button { font: inherit; padding: .7rem .8rem; border: 1px solid #b8c4d6; border-radius: .5rem; }
+    button { color: white; background: #245bc5; border-color: #245bc5; font-weight: 650; cursor: pointer; }
+    button:hover { background: #1749a8; }
+    #message { min-height: 1.5rem; margin: 1rem 0; }
+    #message[data-kind="error"] { color: #b42318; }
+    #message[data-kind="success"] { color: #137547; }
+    ul { padding-left: 1.3rem; }
+    li { padding: .3rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DueDate Task List</h1>
+    <p>Add a task with a due date today or later.</p>
+    <form id="task-form">
+      <label for="title">Task title</label>
+      <input id="title" name="title" type="text" maxlength="101" autocomplete="off" required>
+      <label for="due-date">Due date</label>
+      <input id="due-date" name="dueDate" type="date" required>
+      <button type="submit">Add task</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <h2>Tasks</h2>
+    <ul id="task-list"></ul>
+  </main>
+  <script src="validate.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
