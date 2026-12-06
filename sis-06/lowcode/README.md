@@ -10,3 +10,5 @@ added result or a specific validation error. Formula rows are prefilled through 
 `DueDate Task List - SIS 06.csv` is the platform CSV export. It preserves the sample inputs and
 calculated results as values; CSV does not preserve the spreadsheet formulas. The live sheet is
 the source for the formula configuration. The sheet remains private and uses fictional sample data.
+Rows 7–18 contain the inputs for the shared test cases T2–T7 and their formula results; T8 cannot
+be induced or verified faithfully with this formula-only sheet.

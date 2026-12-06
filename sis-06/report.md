@@ -139,7 +139,7 @@ How each part of the contract (§2.3) is configured in the builder.
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
 
-Incomplete: the sheet cannot expose a reliable service-side save-failure outcome using formulas alone. This behavior is not mocked; T8 will be marked `NOT RUN` for low-code with this reason. The formula does not update automatically below row 20 unless copied down.
+Incomplete: the sheet cannot expose a reliable service-side save-failure outcome using formulas alone. This behavior is not mocked; T8 is `NOT RUN` for low-code with this reason. The formula does not update automatically below row 20 unless copied down.
 
 ---
 
@@ -151,14 +151,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | title=Read chapter, due=today | One task added and success shown. | | | | |
-| T2 | boundary | Submit title lengths 1 and 100 (accept); then 0 and 101 (reject). | Endpoint lengths accepted; out-of-range lengths rejected, without adding tasks. | | | | |
-| T3 | boundary | due=today, tomorrow, then yesterday. | Today/tomorrow accepted; yesterday rejected without adding a task. | | | | |
-| T4 | invalid | title=spaces only, due=today | Title validation message; list unchanged. | | | | |
-| T5 | invalid | title=Check date, due=2026-02-30 | Invalid date message; list unchanged. | | | | |
-| T6 | repeated | Submit same valid title/date twice. | Two accepted submissions produce two list entries. | | | | |
-| T7 | error | Leave due date empty and submit a valid title. | Required-date error; no task added. | | | | |
-| T8 | error | Force task storage to fail during submission. | Save error; no success message and no task reported saved. | | | | |
+| T1 | normal | title=Read chapter, due=2026-12-06 (today) | One task added and success shown. | `Added “Read chapter”.`; a new matching task row appeared. | PASS | `Added: Read chapter - due 2026-12-06` in C2. | PASS |
+| T2 | boundary | Title `x` (1 char), `y` repeated 100 times, blank title, `z` repeated 101 times; due=2026-12-06. | Endpoint lengths accepted; out-of-range lengths rejected, without adding tasks. | Lengths 1 and 100 added. Empty was blocked by browser required feedback (`Please fill out this field.`); length 101 showed `Title must be 100 characters or fewer.` No rejected task appeared. | PASS | Lengths 1 and 100 showed Added; empty and 101 showed `ERROR: title must be 1-100 characters`. | PASS |
+| T3 | boundary | `Today boundary` due=2026-12-06, `Tomorrow boundary` due=2026-12-07, `Yesterday boundary` due=2026-12-05. | Today/tomorrow accepted; yesterday rejected without adding a task. | Today and tomorrow added; yesterday showed `Due date cannot be in the past.` and was not added. | PASS | Today/tomorrow showed Added; yesterday showed `ERROR: due date cannot be in the past`. | PASS |
+| T4 | invalid | title=three spaces, due=2026-12-06 | Title validation message; list unchanged. | `Enter a task title.`; list unchanged. | PASS | `ERROR: title must be 1-100 characters`; no Added result. | PASS |
+| T5 | invalid | title=Impossible date, due=2026-02-30 | Invalid date message; list unchanged. | Validation function returned `Enter a real calendar date.`; core logic did not add a task. | PASS | `ERROR: enter a real date` in C15. | PASS |
+| T6 | repeated | Submit title=Repeat same, due=2026-12-06 twice. | Two accepted submissions produce two list entries. | Both submissions showed Added; two `Repeat same` rows appeared. | PASS | Rows 16 and 17 each showed `Added: Repeat same - due 2026-12-06`. | PASS |
+| T7 | error | title=No date, due date empty. | Required-date error; no task added. | Browser required feedback showed `Please fill out this field.`; no task added. | PASS | `ERROR: enter a due date` in C18; no Added result. | PASS |
+| T8 | error | Attempt to add title=Storage failure, due=2026-12-06 while persistence fails. | Save error; no success message and no task reported saved. | Injected storage callback threw; core returned `Could not save the task. Please try again.` and did not return an added task. | PASS | Not run: formulas cannot reliably inject or observe a Google service-side save failure. | NOT RUN |
 
 ---
 

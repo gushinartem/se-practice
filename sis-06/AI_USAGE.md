@@ -8,7 +8,7 @@ including anything an AI tool produced.
 | --- | --- | --- | --- |
 | ChatGPT (Codex) | not displayed | code-based implementation (Task 2) | `report.md`, `code/`, `evidence/code-task-added.png` |
 | | | read-only code review (Task 5) | none — "do not modify files" |
-| ChatGPT (Codex) | not displayed | Google Sheets setup and formula configuration (Task 3) | `report.md`, `lowcode/`, `evidence/lowcode-*.png` |
+| ChatGPT (Codex) | not displayed | Google Sheets setup and formula configuration (Task 3) | `lowcode/` |
 
 **The low-code platform's built-in AI:** not used.
 <!-- Say what it generated, and what you changed afterwards. -->
