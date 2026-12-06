@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Code-based stack (language, framework, test runner) | |
-| Low-code builder | |
-| Assistant (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Where the code build ran (Bolt.new / my computer / Codespace) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | new |
+| Baseline commit — Part 1, step 5 | to record after baseline commit |
+| Code-based stack (language, framework, test runner) | Plain HTML and JavaScript; no framework or test runner |
+| Low-code builder | to choose in Part 4 |
+| Assistant (tool) | Codex |
+| Its exact model (with its version, or `not displayed`) | GPT-6 (version not displayed) |
+| Where the code build ran (Bolt.new / my computer / Codespace) | my computer |
 
 ---
 
@@ -29,10 +29,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | |
-| The availability function (file and name) | |
-| The booking data the page holds now | |
-| The behaviour I expect, in one sentence | |
+| Current version (commit hash) | 057a4ab |
+| The availability function (file and name) | `app/index.html`, inline click handler on `#check` |
+| The booking data the page holds now | One fictional booking, B1 from 10:00 to 11:00; no B2 yet. |
+| The behaviour I expect, in one sentence | Clicking Check availability compares the requested interval with B1 and displays Available or Unavailable when it overlaps B1. |
 
 ### 2.2 The existing checks
 
@@ -40,12 +40,15 @@ The command you ran and its **real** output, before any change. A project with n
 `none:` and why, in the block.
 
 ```text
-(paste here)
+none: this fresh plain HTML/JavaScript starting point has no existing checks or test runner.
+Command used to run the page: `python -m http.server 8765`
+Real server output:
+`GET /app/ HTTP/1.1` 200; `GET /favicon.ico HTTP/1.1` 404 (no favicon is included).
 ```
 
 ### 2.3 The baseline screenshot
 
-<!-- What evidence/baseline.png shows. Write below this line -->
+The real browser screenshot `evidence/baseline.png` shows the running initial Room A-101 checker with its single B1 booking, start-time and duration controls, and the initial prompt. It was captured at 1280 × 900 after the local page returned HTTP 200.
 
 ---
 
@@ -310,3 +313,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
