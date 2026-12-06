@@ -43,3 +43,7 @@ test('T8: checks do not mutate the fixed bookings', () => {
 test('test_R1_null_request_returns_invalid_time', () => {
   assert.equal(checkAvailability(null).reasonCode, 'invalid_time');
 });
+
+test('test_R2_boolean_duration_is_invalid', () => {
+  assert.equal(checkAvailability({ ...base, start: '11:30', durationMinutes: true }).reasonCode, 'invalid_time');
+});

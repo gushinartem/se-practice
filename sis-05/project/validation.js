@@ -11,8 +11,11 @@
     }
     const startMinutes = parseTime(input.start);
     const nowMinutes = parseTime(input.now);
-    const duration = Number(input.durationMinutes);
-    if (startMinutes === null || nowMinutes === null || !Number.isInteger(duration) || duration <= 0) {
+    const durationInput = input.durationMinutes;
+    const durationTypeIsValid = typeof durationInput === 'number' ||
+      (typeof durationInput === 'string' && durationInput.trim() !== '');
+    const duration = Number(durationInput);
+    if (startMinutes === null || nowMinutes === null || !durationTypeIsValid || !Number.isInteger(duration) || duration <= 0) {
       return { reasonCode: 'invalid_time', message: 'Enter a valid time and a duration of at least 1 minute.' };
     }
     if (startMinutes + duration > 24 * 60) {

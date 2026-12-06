@@ -353,20 +353,91 @@ Unified diff against the unchanged source copy (`git diff` was not run because a
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+I added a type check before numeric coercion: duration must be a number or a non-empty string, preserving the string supplied by the browser's number input. No separate assistant-generated patch was used. I rejected a numeric-only check because it would reject valid browser form input.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+> test
+> node --test tests.cjs
+
+✔ T1: a free interval is available (2.6841ms)
+✔ T2: an overlapping interval is unavailable (0.2711ms)
+✔ T3: a blocked room is unavailable (0.3065ms)
+✔ T4: zero duration is invalid (0.1847ms)
+✔ T5: a duration over 120 minutes is too long (0.1996ms)
+✔ T6: a past start is rejected (0.1618ms)
+✔ T7: an interval touching B2 does not overlap (0.1555ms)
+✔ T8: checks do not mutate the fixed bookings (1.7812ms)
+✔ test_R1_null_request_returns_invalid_time (0.2638ms)
+✖ test_R2_boolean_duration_is_invalid (1.7609ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.6385
+
+✖ failing tests:
+
+test at tests.cjs:47:1
+✖ test_R2_boolean_duration_is_invalid (1.7609ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'available'
+  - 'invalid_time'
+      at TestContext.<anonymous> (E:\Github\se-practice\sis-05\project\tests.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'available',
+    expected: 'invalid_time',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
 ```
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+Change-only unified diff against the R1 commit (`git diff` was not run because all Git commands are prohibited):
+
+--- a/project/validation.js
++++ b/project/validation.js
+@@ -12,6 +12,9 @@
+     const startMinutes = parseTime(input.start);
+     const nowMinutes = parseTime(input.now);
+-    const duration = Number(input.durationMinutes);
+-    if (startMinutes === null || nowMinutes === null || !Number.isInteger(duration) || duration <= 0) {
++    const durationInput = input.durationMinutes;
++    const durationTypeIsValid = typeof durationInput === 'number' ||
++      (typeof durationInput === 'string' && durationInput.trim() !== '');
++    const duration = Number(durationInput);
++    if (startMinutes === null || nowMinutes === null || !durationTypeIsValid || !Number.isInteger(duration) || duration <= 0) {
+       return { reasonCode: 'invalid_time', message: 'Enter a valid time and a duration of at least 1 minute.' };
+     }
+--- a/project/tests.cjs
++++ b/project/tests.cjs
+@@ -43,3 +43,7 @@
+ test('test_R1_null_request_returns_invalid_time', () => {
+   assert.equal(checkAvailability(null).reasonCode, 'invalid_time');
+ });
++
++test('test_R2_boolean_duration_is_invalid', () => {
++  assert.equal(checkAvailability({ ...base, start: '11:30', durationMinutes: true }).reasonCode, 'invalid_time');
++});
 ```
 
 ### 8.3 The final checks
@@ -374,23 +445,56 @@ The diff (`git diff`):
 The real output of the final test run (and any other check you ran):
 
 ```text
-(paste here)
+> test
+> node --test tests.cjs
+
+✔ T1: a free interval is available (1.8739ms)
+✔ T2: an overlapping interval is unavailable (0.2458ms)
+✔ T3: a blocked room is unavailable (0.1645ms)
+✔ T4: zero duration is invalid (0.2941ms)
+✔ T5: a duration over 120 minutes is too long (0.2269ms)
+✔ T6: a past start is rejected (0.1779ms)
+✔ T7: an interval touching B2 does not overlap (0.1765ms)
+✔ T8: checks do not mutate the fixed bookings (1.1728ms)
+✔ test_R1_null_request_returns_invalid_time (0.2256ms)
+✔ test_R2_boolean_duration_is_invalid (0.2697ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.1349
+
+> lint
+> node --check validation.js && node --check availability.js && node --check ui.js
+
+> build
+> node build.cjs
+
+Static app files are present; no compilation is required.
+
+> start
+> python -m http.server 8000
+
+GET http://127.0.0.1:8000/ returned HTTP 200.
 ```
 
 Tests and checks I did not run, and why:
 
-<!-- Write below this line. "None" only if it is true. -->
+Manual browser form submission was not run because the browser automation could not replace the address field; HTTP 200 confirms only that the page was served. CI and secret scanning were not run because no workflow or scanner is configured; dependency audit was not run because no third-party packages are declared. The SIS checker and submission validator are deferred until the remaining report sections and declaration are complete. Git status/diff were not run under the no-Git instruction.
 
 ### 8.4 Updated scores and what remains
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | 2 | 2 | 4 | 1 | 2 | 2 | `test_R1_null_request_returns_invalid_time` failed with a `TypeError` before the guard and passed after it. |
-| | | | | | | | |
+| R2 | 2 | 2 | 4 | 1 | 2 | 2 | `test_R2_boolean_duration_is_invalid` expected `invalid_time` but got `available` before the type check; it passed after the change. |
 
 **Remaining limitations and trade-offs:**
 
-<!-- Write below this line -->
+The input guard and duration type check preserve normal browser form values and the existing result format. The null request still receives the general `invalid_time` message. R3–R5 remain open: there is no automated form test, CI workflow or secret scanner; these controls need an owner if the project is maintained beyond this assignment. The form interaction was not manually exercised, so that behavior still needs direct browser verification.
 
 ---
 
