@@ -157,7 +157,7 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 | T4 | invalid | title=three spaces, due=2026-12-06 | Title validation message; list unchanged. | `Enter a task title.`; list unchanged. | PASS | `ERROR: title must be 1-100 characters`; no Added result. | PASS |
 | T5 | invalid | title=Impossible date, due=2026-02-30 | Invalid date message; list unchanged. | Validation function returned `Enter a real calendar date.`; core logic did not add a task. | PASS | `ERROR: enter a real date` in C15. | PASS |
 | T6 | repeated | Submit title=Repeat same, due=2026-12-06 twice. | Two accepted submissions produce two list entries. | Both submissions showed Added; two `Repeat same` rows appeared. | PASS | Rows 16 and 17 each showed `Added: Repeat same - due 2026-12-06`. | PASS |
-| T7 | error | title=No date, due date empty. | Required-date error; no task added. | Browser required feedback showed `Please fill out this field.`; no task added. | PASS | `ERROR: enter a due date` in C18; no Added result. | PASS |
+| T7 | error | title=No date, due date empty. | Required-date error; no task added. | Before the fix, the previous success remained beside `Please fill out this field.` After the fix, `Enter a due date.` replaced it; no task added. | PASS | `ERROR: enter a due date` in C18; no Added result. | PASS |
 | T8 | error | Attempt to add title=Storage failure, due=2026-12-06 while persistence fails. | Save error; no success message and no task reported saved. | Injected storage callback threw; core returned `Could not save the task. Please try again.` and did not return an added task. | PASS | Not run: formulas cannot reliably inject or observe a Google service-side save failure. | NOT RUN |
 
 ---
@@ -234,20 +234,27 @@ Loaded without crash; tasks rendered=0; message=Saved tasks could not be loaded;
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #3
 
-**What I changed, and why:**
+**What I changed, and why:** Added a capture-phase `invalid` handler on the form so native `required` validation updates the live status message. This prevents an earlier success message from remaining visible when submission is blocked.
 
-The diff (`git diff`), or `not feasible` and why:
+The manual diff (Git commands are not run in this workflow):
 
 ```text
-(paste here)
+  }
+
++ form.addEventListener("invalid", (event) => {
++   message.textContent = event.target.name === "dueDate" ? "Enter a due date." : "Enter a task title.";
++   message.dataset.kind = "error";
++ }, true);
+
+  function render() {
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+Browser retest: after a successful add, submitting with the due date empty showed the native `Please fill out this field.` prompt and the live status `Enter a due date.`. The previous success text was gone and no task was added. T7 passes after the fix.
 ```
 
 ---

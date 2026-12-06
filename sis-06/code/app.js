@@ -18,6 +18,11 @@
     message.dataset.kind = "error";
   }
 
+  form.addEventListener("invalid", (event) => {
+    message.textContent = event.target.name === "dueDate" ? "Enter a due date." : "Enter a task title.";
+    message.dataset.kind = "error";
+  }, true);
+
   function render() {
     list.replaceChildren();
     for (const task of tasks) {
