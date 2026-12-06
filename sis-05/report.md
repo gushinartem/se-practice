@@ -226,18 +226,18 @@ At least five risks, at least two `confirmed`. **Component:** a path in `project
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R1 | correctness | No object guard → caller passes `null` → request throws instead of returning a validation result. | `project/validation.js` | `node -e` reproduction printed `TypeError: Cannot read properties of null (reading 'start')`; `validation.js:8-9`. | confirmed | 2 | 2 | 4 | Guard missing/non-object input and return `invalid_time`. | Student | Add `test_R1_null_request_returns_invalid_time`; verify it fails before the fix and passes with `npm test`. |
+| R2 | correctness | `Number()` coerces booleans → caller passes `true` as duration → malformed request is accepted as a one-minute booking. | `project/validation.js` | Reproduction returned `{"isAvailable":true,"reasonCode":"available","message":"Room A-101 is available 11:30–11:31."}`; `validation.js:11`. | confirmed | 2 | 2 | 4 | Reject booleans and other non-numeric duration types while retaining the numeric string supplied by the browser input. | Student | Add `test_R2_boolean_duration_is_invalid`; verify it fails before the fix and passes with `npm test`. |
+| R3 | correctness | No automated browser-form test → a broken selector or event handler goes unnoticed → the user receives no visible result. | `missing: browser form integration test` | `project/tests.cjs:1-3` imports only `availability.js`; form wiring is in `project/ui.js:2-13`. | confirmed | 1 | 2 | 2 | Add a small UI-level test or documented manual form check. | Student | Exercise form submission after a UI change and confirm the three result fields update. |
+| R4 | agent operations | No CI workflow → a failing change is pushed without automatic checks → broken behavior reaches the review branch. | `missing: CI workflow` | The `project/` file list has no `.github/workflows` directory or CI configuration. | confirmed | 1 | 2 | 2 | Add a CI workflow if this project is maintained beyond the assignment. | Student | Confirm a workflow runs `npm test`, `npm run lint` and `npm run build` on pushes. |
+| R5 | security | No secret scanner → a real token is added by mistake → the credential is exposed in repository history. | `missing: secret scanning check` | No secret-scanning tool or configuration is present in `project/`; `AGENTS.md` forbids committing secrets but no scanner enforces it. | confirmed | 1 | 3 | 3 | Keep the project free of credentials; add secret scanning if real credentials ever become relevant. | Student | Confirm a secret-scanning check is configured before accepting any real credential-bearing change. |
 
 ### 6.2 The top two for action
 
 Two confirmed risks, highest score first, each with the evidence that justifies its score.
 
-1. **R?** —
-2. **R?** —
+1. **R1** — Score 4 (L2 × I2): `checkAvailability(null)` reproducibly throws rather than returning a validation result. It is possible for a caller of the exported function to pass a null request; one request would fail, so impact is moderate.
+2. **R2** — Score 4 (L2 × I2): a boolean duration reproducibly returns an available booking. It is possible for another caller to supply a value outside the documented whole-number type; the checker can then approve an unintended one-minute slot. R1 and R2 tie for the highest score; they are ordered by register ID.
 
 ---
 
