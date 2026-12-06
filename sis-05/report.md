@@ -276,20 +276,79 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+I added an early guard in `validateRequest` so a null or non-object input returns the existing `invalid_time` result before its fields are read. No third-party validator or larger refactor was added. I did not use a separate assistant-generated patch; the only rejected option was adding a dependency for this one guard.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+> test
+> node --test tests.cjs
+
+✔ T1: a free interval is available (1.3572ms)
+✔ T2: an overlapping interval is unavailable (0.2875ms)
+✔ T3: a blocked room is unavailable (0.1442ms)
+✔ T4: zero duration is invalid (1.0203ms)
+✔ T5: a duration over 120 minutes is too long (0.2191ms)
+✔ T6: a past start is rejected (0.1459ms)
+✔ T7: an interval touching B2 does not overlap (0.1463ms)
+✔ T8: checks do not mutate the fixed bookings (1.0321ms)
+✖ test_R1_null_request_returns_invalid_time (0.3174ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.1207
+
+✖ failing tests:
+
+test at tests.cjs:43:1
+✖ test_R1_null_request_returns_invalid_time (0.3174ms)
+  TypeError [Error]: Cannot read properties of null (reading 'start')
+      at Object.validateRequest (E:\Github\se-practice\sis-05\project\validation.js:9:42)
+      at checkAvailability (E:\Github\se-practice\sis-05\project\availability.js:17:34)
+      at TestContext.<anonymous> (E:\Github\se-practice\sis-05\project\tests.cjs:44:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
 ```
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+Unified diff against the unchanged source copy (`git diff` was not run because all Git commands are prohibited):
+
+--- a/project/validation.js
++++ b/project/validation.js
+@@ -6,6 +6,9 @@
+   }
+
+   function validateRequest(input) {
++    if (!input || typeof input !== 'object') {
++      return { reasonCode: 'invalid_time', message: 'Enter a valid time and a duration of at least 1 minute.' };
++    }
+     const startMinutes = parseTime(input.start);
+     const nowMinutes = parseTime(input.now);
+     const duration = Number(input.durationMinutes);
+--- a/project/tests.cjs
++++ b/project/tests.cjs
+@@ -39,3 +39,7 @@
+   assert.equal(JSON.stringify(bookings), before);
+   assert.deepEqual(bookings, [{ id: 'B1', start: 600, end: 660 }, { id: 'B2', start: 840, end: 900 }]);
+ });
++
++test('test_R1_null_request_returns_invalid_time', () => {
++  assert.equal(checkAvailability(null).reasonCode, 'invalid_time');
++});
 ```
 
 ### 8.2 The second mitigation
@@ -326,7 +385,7 @@ Tests and checks I did not run, and why:
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
+| R1 | 2 | 2 | 4 | 1 | 2 | 2 | `test_R1_null_request_returns_invalid_time` failed with a `TypeError` before the guard and passed after it. |
 | | | | | | | | |
 
 **Remaining limitations and trade-offs:**

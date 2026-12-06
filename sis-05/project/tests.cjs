@@ -39,3 +39,7 @@ test('T8: checks do not mutate the fixed bookings', () => {
   assert.equal(JSON.stringify(bookings), before);
   assert.deepEqual(bookings, [{ id: 'B1', start: 600, end: 660 }, { id: 'B2', start: 840, end: 900 }]);
 });
+
+test('test_R1_null_request_returns_invalid_time', () => {
+  assert.equal(checkAvailability(null).reasonCode, 'invalid_time');
+});

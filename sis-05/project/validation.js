@@ -6,6 +6,9 @@
   }
 
   function validateRequest(input) {
+    if (!input || typeof input !== 'object') {
+      return { reasonCode: 'invalid_time', message: 'Enter a valid time and a duration of at least 1 minute.' };
+    }
     const startMinutes = parseTime(input.start);
     const nowMinutes = parseTime(input.now);
     const duration = Number(input.durationMinutes);
