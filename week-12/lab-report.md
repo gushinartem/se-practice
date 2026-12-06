@@ -175,22 +175,60 @@ Test command: node --test app/tests.cjs
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Appsmith Cloud, app `Smart Campus Room Checker` |
+| Plan (must be a free one: say so) | Free cloud plan ($0) |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | `lowcode/appsmith-export.json`, exported Appsmith application configuration; working example screenshot: `evidence/lowcode-working.png` |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | `Input1`, text input, initial value `11:30`; `JSObject1.check` validates `HH:MM`. |
+| Duration control | `Input2`, Number input, initial value `60`, minimum `0`, maximum `1440`; the workflow requires a positive whole number and applies the 120-minute limit. |
+| Room-status control | `Switch1`, “Room is blocked”, default off. |
+| Current-time control | `Input3`, text input, initial value `09:00`; `JSObject1.check` validates `HH:MM`. |
+| Bookings data (where B1 and B2 live) | Fixed values in `JSObject1.check`: B1 600–660 minutes and B2 840–900 minutes; `Text1` shows the corresponding clock times. The check does not edit bookings. |
+| Availability workflow (the rules, in order) | Invalid time/duration or end after midnight → `invalid_time`; start not later than now → `past_time`; duration over 120 → `too_long`; blocked switch → `room_blocked`; strict interval overlap → `overlap`; otherwise → `available`. |
+| Expressions or scripts (paste each one) | `JSObject1.check()` is the button action. The full JavaScript function and Text2 expression are below. |
+
+`JSObject1.check`:
+
+```javascript
+async check() {
+  const time = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s)
+    ? Number(s.slice(0, 2)) * 60 + Number(s.slice(3)) : null;
+  const start = time(Input1.text), now = time(Input3.text);
+  const duration = Number(Input2.text);
+  let r;
+  if (start === null || now === null || Input2.text === '' || !Number.isInteger(duration) || duration <= 0 || start + duration > 1440) {
+    r = { isAvailable: false, reasonCode: 'invalid_time', message: 'Enter valid times and a positive whole duration ending by midnight.' };
+  } else if (start <= now) {
+    r = { isAvailable: false, reasonCode: 'past_time', message: 'The requested start time must be later than the current time.' };
+  } else if (duration > 120) {
+    r = { isAvailable: false, reasonCode: 'too_long', message: 'The duration cannot exceed 120 minutes.' };
+  } else if (Switch1.isSwitchedOn) {
+    r = { isAvailable: false, reasonCode: 'room_blocked', message: 'The room is currently blocked.' };
+  } else {
+    const end = start + duration;
+    const b = [{ id: 'B1', start: 600, end: 660 }, { id: 'B2', start: 840, end: 900 }];
+    const o = b.find(x => start < x.end && end > x.start);
+    r = o
+      ? { isAvailable: false, reasonCode: 'overlap', message: 'The request overlaps booking ' + o.id + '.' }
+      : { isAvailable: true, reasonCode: 'available', message: 'The requested time is available.' };
+  }
+  await storeValue('isAvailable', r.isAvailable);
+  await storeValue('reasonCode', r.reasonCode);
+  await storeValue('message', r.message);
+  return r;
+}
+```
+
+`Text2` expression:
+
+```text
+{{ "isAvailable: " + (appsmith.store.isAvailable ?? "—") + "\nreasonCode: " + (appsmith.store.reasonCode || "—") + "\n" + (appsmith.store.message || "Enter a start time and duration, then check availability.") }}
+```
 
 ### 5.3 What the builder cannot implement
 
@@ -199,11 +237,11 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| none | All six acceptance criteria are implemented. T1–T7 outcomes were exercised in the live editor, and the static booking values remain B1 10:00–11:00 and B2 14:00–15:00. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+None. The app is a real Appsmith draft and its button executes the JavaScript Object. B1 and B2 are the assignment's fixed fictional bookings, held as static values as required; there is no external database or connector. The real working screen is captured in `evidence/lowcode-working.png`.
 
 ---
 

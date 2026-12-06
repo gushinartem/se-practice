@@ -6,16 +6,16 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Codex | GPT-6 (version not displayed) | code-based build and report, using the deck's implementation prompt (Task 3) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png |
-| | | the low-code build: the builder's own AI, if you used it (Task 4) | |
+| Codex | GPT-6 (version not displayed) | code-based build, Appsmith JavaScript workflow, and report (Tasks 3–4) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lowcode/appsmith-export.json, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png, evidence/lowcode-working.png |
+| Appsmith | Free Cloud; built-in AI not used | low-code build using the visual editor and a JavaScript Object (Task 4) | lowcode/appsmith-export.json, evidence/lowcode-working.png |
 | | | the comparison, with the deck's comparison prompt (Part 8) | none — a chat |
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes / no
+**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes
 <!-- Name anything you accepted without reading. -->
 
-**The contract and T1–T8's expected results were committed before either build:** yes / no
+**The contract and T1–T8's expected results were committed before either build:** yes
 
-**No booking rule was changed to make one build pass:** yes / no
+**No booking rule was changed to make one build pass:** yes
 
 **No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes / no
 
@@ -33,3 +33,4 @@ including anything an AI tool produced.
 
 Signed: <your name>
 Date:
+
