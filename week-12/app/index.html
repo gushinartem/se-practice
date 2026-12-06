@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Room Checker</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1rem; color: #172033; }
+    main { border: 1px solid #ccd4df; border-radius: 12px; padding: 1.5rem; }
+    label { display: block; margin: 1rem 0 .35rem; }
+    input, button { font: inherit; padding: .55rem; }
+    #result { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Room A-101 availability</h1>
+    <p>Existing booking: B1, 10:00–11:00</p>
+    <label for="start">Start time</label>
+    <input id="start" type="time" value="11:30">
+    <label for="duration">Duration (minutes)</label>
+    <input id="duration" type="number" value="60">
+    <button id="check">Check availability</button>
+    <p id="result" aria-live="polite">Choose a time and check availability.</p>
+  </main>
+  <script>
+    const booking = { start: 600, end: 660 };
+    document.querySelector('#check').addEventListener('click', () => {
+      const [hours, minutes] = document.querySelector('#start').value.split(':').map(Number);
+      const start = hours * 60 + minutes;
+      const end = start + Number(document.querySelector('#duration').value);
+      const overlaps = start < booking.end && end > booking.start;
+      document.querySelector('#result').textContent = overlaps ? 'Unavailable: overlaps B1.' : 'Available.';
+    });
+  </script>
+</body>
+</html>
