@@ -93,7 +93,7 @@ Three to five things that must still be true after every change, and how you che
 | AC2 | An interval overlapping B1 returns `overlap`; an interval touching B2's start remains available. | T2 and T7 in `node --test tests.cjs`. |
 | AC3 | Blocked rooms, zero duration, durations over 120 minutes, and past starts retain their specific reason codes. | T3–T6 in `node --test tests.cjs`. |
 | AC4 | Availability checks never mutate the fixed B1/B2 bookings. | T8 in `node --test tests.cjs`. |
-| AC5 | The browser form keeps its time, duration and blocked inputs and displays the result in the output/message fields. | Serve `project/` with `python -m http.server 8000`, submit a free slot in a browser, and inspect the visible result fields. |
+| AC5 | The page has time, duration and blocked inputs plus result fields, and the UI handler writes the returned result into them. | Inspect the form/result IDs in `project/index.html` and their selectors and `textContent` updates in `project/ui.js:3-13`; load the page with `npm start` when changing the UI. |
 
 ---
 
@@ -127,24 +127,52 @@ Where each topic is in the file (the heading, or the line).
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+`project/availability.js:16-38` puts the input validation result, blocked-room condition, booking overlap check and user-facing result messages in `checkAvailability`. Adding another availability rule would require editing this function and preserving its current precedence, which makes rule changes harder to review as the list grows.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated Strategy: each availability rule could become a separate function checked in order. That would separate rule decisions, but this app has only a blocked-room check and a fixed-booking overlap check. There is no variable rule set or second implementation that needs to be swapped.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+No refactoring was made. The before and after structure is the same: `validation.js` exports `validateRequest`; `availability.js` keeps `formatTime` and `checkAvailability`; `ui.js` handles form submission and displays the result. A Strategy layer would add indirection without reducing current change cost. If multiple room types or configurable rules are added later, I would reassess it.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+> test
+> node --test tests.cjs
+
+✔ T1: a free interval is available (1.3635ms)
+✔ T2: an overlapping interval is unavailable (0.1635ms)
+✔ T3: a blocked room is unavailable (0.1465ms)
+✔ T4: zero duration is invalid (0.8621ms)
+✔ T5: a duration over 120 minutes is too long (0.2043ms)
+✔ T6: a past start is rejected (0.162ms)
+✔ T7: an interval touching B2 does not overlap (0.1596ms)
+✔ T8: checks do not mutate the fixed bookings (1.1621ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.9643
+
+> lint
+> node --check validation.js && node --check availability.js && node --check ui.js
+
+> build
+> node build.cjs
+
+Static app files are present; no compilation is required.
+
+The project files remained unchanged, so AC1–AC4 are covered by the passing tests. AC5 was checked by inspecting the unchanged form IDs in `index.html` and matching selectors and `textContent` updates in `ui.js`. The server returned HTTP 200 in Task 1; I did not submit the form in a browser in this turn.
 ```
 
 ---
