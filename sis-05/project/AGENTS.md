@@ -10,7 +10,7 @@ This project checks whether a proposed booking for the fictional Smart Campus Ro
 - `validation.js` validates time and duration inputs.
 - `availability.js` checks blocked-room and booking-overlap rules.
 - `ui.js` connects the form to the availability logic and displays results.
-- `tests.cjs` tests the availability rules; `build.cjs` checks that the static app files exist.
+- `availability.test.js` tests the availability rules; `build.cjs` checks that the static app files exist.
 
 ## Setup
 

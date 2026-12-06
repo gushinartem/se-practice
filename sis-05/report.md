@@ -17,7 +17,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Language and stack | JavaScript, HTML and CSS; Node.js built-in test runner; Python standard-library HTTP server. |
 | Where it comes from (my own / Smart Campus / other: say what) | Other: my Week 12 coursework app, copied unchanged as the baseline. |
 | Baseline commit — the project brought in unchanged (§3 of the README) | `985412a` |
-| Assistant (tool) | Codex desktop assistant |
+| Assistant (tool) | Codex|
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Where I ran the commands (my computer / Codespace / Bolt terminal / …) | My computer, in PowerShell from `sis-05/project/`. |
 
@@ -34,7 +34,7 @@ Real paths in `project/`.
 | Entry points | `project/index.html` is the browser entry point and loads the three JavaScript files. |
 | Modules | `project/validation.js` parses and validates time/duration; `project/availability.js` applies booking, blocked-room and overlap rules; `project/ui.js` handles form submission and renders the result. |
 | Dependencies (and where they are declared) | No third-party dependencies. Tests use Node's built-in `node:test` and `node:assert/strict`; there is no package manifest. |
-| Tests | `project/tests.cjs` contains eight automated cases, T1–T8. |
+| Tests | At baseline, `project/tests.cjs` contained eight automated cases, T1–T8; after Task 7 it is `project/availability.test.js` with the two regression cases. |
 | Build / run scripts | No build script. `project/README.md` documents `node --test tests.cjs` and `python -m http.server 8000` for local browser use. |
 
 ### 2.2 Commands
@@ -80,7 +80,7 @@ it) or `assumption` (not yet shown).
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
 | 1 | There is no configured linter or build check. | `project/` has no `package.json`, linter config or build config; `npm run lint` and `npm run build` are missing. | fact |
-| 2 | The automated tests cover the rules module, but do not exercise browser form wiring or rendered output. | `project/tests.cjs:1-3` imports only `availability.js`; UI submission is in `project/ui.js:3-13`. | fact |
+| 2 | The automated tests cover the rules module, but do not exercise browser form wiring or rendered output. | At baseline `project/tests.cjs:1-3` imported only `availability.js`; current `project/availability.test.js:1-3` still tests only the rules module; UI submission is in `project/ui.js:3-13`. | fact |
 | 3 | There is no CI workflow to rerun checks on pushes. | No workflow/configuration files are present in `project/`; its files are the app, test and README listed in §2.1. | fact |
 
 ### 2.5 Acceptance criteria
@@ -89,10 +89,10 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | A future free interval returns `isAvailable: true` and `available`. | T1 in `node --test tests.cjs`. |
-| AC2 | An interval overlapping B1 returns `overlap`; an interval touching B2's start remains available. | T2 and T7 in `node --test tests.cjs`. |
-| AC3 | Blocked rooms, zero duration, durations over 120 minutes, and past starts retain their specific reason codes. | T3–T6 in `node --test tests.cjs`. |
-| AC4 | Availability checks never mutate the fixed B1/B2 bookings. | T8 in `node --test tests.cjs`. |
+| AC1 | A future free interval returns `isAvailable: true` and `available`. | T1 in `npm test`. |
+| AC2 | An interval overlapping B1 returns `overlap`; an interval touching B2's start remains available. | T2 and T7 in `npm test`. |
+| AC3 | Blocked rooms, zero duration, durations over 120 minutes, and past starts retain their specific reason codes. | T3–T6 in `npm test`. |
+| AC4 | Availability checks never mutate the fixed B1/B2 bookings. | T8 in `npm test`. |
 | AC5 | The page has time, duration and blocked inputs plus result fields, and the UI handler writes the returned result into them. | Inspect the form/result IDs in `project/index.html` and their selectors and `textContent` updates in `project/ui.js:3-13`; load the page with `npm start` when changing the UI. |
 
 ---
@@ -228,7 +228,7 @@ At least five risks, at least two `confirmed`. **Component:** a path in `project
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | correctness | No object guard → caller passes `null` → request throws instead of returning a validation result. | `project/validation.js` | `node -e` reproduction printed `TypeError: Cannot read properties of null (reading 'start')`; `validation.js:8-9`. | confirmed | 2 | 2 | 4 | Guard missing/non-object input and return `invalid_time`. | Student | Add `test_R1_null_request_returns_invalid_time`; verify it fails before the fix and passes with `npm test`. |
 | R2 | correctness | `Number()` coerces booleans → caller passes `true` as duration → malformed request is accepted as a one-minute booking. | `project/validation.js` | Reproduction returned `{"isAvailable":true,"reasonCode":"available","message":"Room A-101 is available 11:30–11:31."}`; `validation.js:11`. | confirmed | 2 | 2 | 4 | Reject booleans and other non-numeric duration types while retaining the numeric string supplied by the browser input. | Student | Add `test_R2_boolean_duration_is_invalid`; verify it fails before the fix and passes with `npm test`. |
-| R3 | correctness | No automated browser-form test → a broken selector or event handler goes unnoticed → the user receives no visible result. | `missing: browser form integration test` | `project/tests.cjs:1-3` imports only `availability.js`; form wiring is in `project/ui.js:2-13`. | confirmed | 1 | 2 | 2 | Add a small UI-level test or documented manual form check. | Student | Exercise form submission after a UI change and confirm the three result fields update. |
+| R3 | correctness | No automated browser-form test → a broken selector or event handler goes unnoticed → the user receives no visible result. | `missing: browser form integration test` | `project/availability.test.js:1-3` imports only `availability.js`; form wiring is in `project/ui.js:2-13`. | confirmed | 1 | 2 | 2 | Add a small UI-level test or documented manual form check. | Student | Exercise form submission after a UI change and confirm the three result fields update. |
 | R4 | agent operations | No CI workflow → a failing change is pushed without automatic checks → broken behavior reaches the review branch. | `missing: CI workflow` | The `project/` file list has no `.github/workflows` directory or CI configuration. | confirmed | 1 | 2 | 2 | Add a CI workflow if this project is maintained beyond the assignment. | Student | Confirm a workflow runs `npm test`, `npm run lint` and `npm run build` on pushes. |
 | R5 | security | No secret scanner → a real token is added by mistake → the credential is exposed in repository history. | `missing: secret scanning check` | No secret-scanning tool or configuration is present in `project/`; `AGENTS.md` forbids committing secrets but no scanner enforces it. | confirmed | 1 | 3 | 3 | Keep the project free of credentials; add secret scanning if real credentials ever become relevant. | Student | Confirm a secret-scanning check is configured before accepting any real credential-bearing change. |
 
@@ -249,7 +249,7 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | yes | `project/package.json` defines `npm test`; it runs eight tests in `tests.cjs`. |
+| 1a | Tests, one command | yes | `project/package.json` defines `npm test`; it runs ten tests in `availability.test.js`. |
 | 1b | Lint or type check | yes | `npm run lint` runs `node --check` on all three JavaScript modules; passed. |
 | 1c | Build or run from a clean copy | yes | `npm run build` checks the static files and `npm start` serves the app; both worked without installed third-party packages. |
 | 1d | Pinned dependencies | yes | `package.json` declares no third-party dependencies, so none need pinning. |
@@ -446,18 +446,18 @@ The real output of the final test run (and any other check you ran):
 
 ```text
 > test
-> node --test tests.cjs
+> node --test availability.test.js
 
-✔ T1: a free interval is available (1.8739ms)
-✔ T2: an overlapping interval is unavailable (0.2458ms)
-✔ T3: a blocked room is unavailable (0.1645ms)
-✔ T4: zero duration is invalid (0.2941ms)
-✔ T5: a duration over 120 minutes is too long (0.2269ms)
-✔ T6: a past start is rejected (0.1779ms)
-✔ T7: an interval touching B2 does not overlap (0.1765ms)
-✔ T8: checks do not mutate the fixed bookings (1.1728ms)
-✔ test_R1_null_request_returns_invalid_time (0.2256ms)
-✔ test_R2_boolean_duration_is_invalid (0.2697ms)
+✔ T1: a free interval is available (1.9331ms)
+✔ T2: an overlapping interval is unavailable (0.2046ms)
+✔ T3: a blocked room is unavailable (0.174ms)
+✔ T4: zero duration is invalid (0.2183ms)
+✔ T5: a duration over 120 minutes is too long (0.2073ms)
+✔ T6: a past start is rejected (0.1572ms)
+✔ T7: an interval touching B2 does not overlap (0.1707ms)
+✔ T8: checks do not mutate the fixed bookings (1.6257ms)
+✔ test_R1_null_request_returns_invalid_time (0.2788ms)
+✔ test_R2_boolean_duration_is_invalid (0.291ms)
 ℹ tests 10
 ℹ suites 0
 ℹ pass 10
@@ -465,7 +465,7 @@ The real output of the final test run (and any other check you ran):
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 167.1349
+ℹ duration_ms 147.7891
 
 > lint
 > node --check validation.js && node --check availability.js && node --check ui.js
@@ -507,7 +507,7 @@ The input guard and duration type check preserve normal browser form values and 
 | --- | --- |
 | The task | Add a small, dependency-free UI smoke test that submits a valid form request and checks the visible result fields, reducing R3. Do not change booking rules. |
 | Isolation (branch or worktree) | Use a dedicated branch and worktree from the reviewed commit; keep it separate from the main working copy. |
-| Allowed files | `project/tests.cjs` only. Request approval before changing any other file. |
+| Allowed files | `project/availability.test.js` only. Request approval before changing any other file. |
 | Commands | `npm test`, `npm run lint`, `npm run build`; `npm start` only if a manual browser check is needed. |
 | Time limit | 30 minutes; stop and report blockers when the limit is reached. |
 | Prohibited operations | Do not add dependencies, access the network, include real secrets/personal data, change booking rules, delete files, deploy, commit, push or merge. |
@@ -552,37 +552,37 @@ At least **three** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Codex desktop assistant, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Read-only review of project files; suggest five concrete candidate risks across correctness, maintainability, security, dependency and agent operations. Do not run commands or modify files. |
+| Output I used | Candidates: null input may throw; availability rules are combined in one function; check that UI messages are rendered as text; runtime versions are unpinned; no CI workflow exists. |
+| Problems I found in it | The security concern was unsupported because `ui.js` uses `textContent`; the dependency concern was unsupported because there are no third-party dependencies. The other candidates were confirmed or kept as file/configuration gaps after independent checks. |
+| Changes I made | Added prompt, answer and investigated findings to report §§5.1–5.2; no project files changed during the review. |
+| How I verified it | Hashes for all nine project files matched before/after. Reproduced the null-input TypeError and inspected each cited location. Git status was not run under the no-Git instruction. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Codex desktop assistant, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Mitigate confirmed R1 with a minimal guard and a regression test that fails before the change. |
+| Output I used | Add `test_R1_null_request_returns_invalid_time`; make `validateRequest` return the existing `invalid_time` result for null or non-object inputs. |
+| Problems I found in it | No separate patch was proposed. A dependency or a new error contract would add unnecessary scope, so I kept the existing return shape. |
+| Changes I made | Added the R1 test and early object guard in `validation.js`; recorded the pre-fix failure, change-only diff and residual score in §8.1. |
+| How I verified it | The R1 test failed with a `TypeError` before the guard and passed afterward; `npm test` passed 9 tests, with lint and build checks passing. |
 
 ### 11.3 Exchange 3
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Codex desktop assistant, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Locate a maintainability problem and evaluate Strategy against it; implement no more than one focused refactor. |
+| Output I used | `checkAvailability` combines validation, blocked-room and overlap decisions with result formatting. Strategy would separate rules, but only two fixed rules exist, so the pattern is not warranted. |
+| Problems I found in it | No factual error found. The decision depends on the current fixed two-rule scope and should be revisited if room-specific or configurable rules are added. |
+| Changes I made | Recorded the located problem, Strategy evaluation and no-pattern decision in §4; no source refactor was made. |
+| How I verified it | Reran `npm test` (8 passed), `npm run lint` and `npm run build`; all passed. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
@@ -590,4 +590,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L10 | The checker’s diff heuristic requires at least one removed and one added source line. R1’s real mitigation adds an early guard, so its valid unified diff is insertion-only; the before-fix test failure and after-fix pass are both recorded in §8.1. |
