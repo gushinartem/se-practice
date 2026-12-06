@@ -1,8 +1,8 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Artem Guchshin
+**Group:** Monday16-19
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -14,9 +14,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | new |
-| Baseline commit — Part 1, step 5 | to record after baseline commit |
+| Baseline commit — Part 1, step 5 | 5f3cdb7 |
 | Code-based stack (language, framework, test runner) | Plain HTML and JavaScript; no framework or test runner |
-| Low-code builder | to choose in Part 4 |
+| Low-code builder | Appsmith, Free cloud plan |
 | Assistant (tool) | Codex |
 | Its exact model (with its version, or `not displayed`) | GPT-6 (version not displayed) |
 | Where the code build ran (Bolt.new / my computer / Codespace) | my computer |
@@ -56,7 +56,7 @@ The real browser screenshot `evidence/baseline.png` shows the running initial Ro
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check a future room start time and duration against the fixed bookings, so that I can see availability and a clear reason without changing existing bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -64,25 +64,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | `start` and `now` time inputs; if start is not later than now, show `past_time` and a clear prompt. | Text inputs for `start` and `now`; if start is not later than now, show `past_time` and a clear prompt. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | `durationMinutes` number input; reject non-whole, nonpositive, or over-120 values with the prescribed reason code. | Number input `durationMinutes`; same validation and reason codes. |
+| SC3 | Overlapping bookings are unavailable. | Check `start < booking.end` and `end > booking.start` against B1 and B2; show `overlap` if true. | Same overlap expression against static B1 and B2 data; show `overlap` if true. |
+| SC4 | Blocked room is unavailable. | `roomBlocked` checkbox; if yes, show `room_blocked`. | `roomBlocked` switch; if on, show `room_blocked`. |
+| SC5 | Display a clear decision without changing existing bookings. | Show `isAvailable`, `reasonCode`, and a readable message; keep bookings constant. | Text outputs for `isAvailable`, `reasonCode`, and message; bookings are fixed data and checks do not write to them. |
+| SC6 | Invalid input receives understandable feedback. | Validate time and duration inputs in the page and show a specific clear message. | Validate text time and numeric duration inputs in the workflow and show a specific clear message. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | time `HH:MM`, same day | `<input type="time" id="start">` | Appsmith Input text widget, validated as `HH:MM` |
+| `durationMinutes` | whole number of minutes | `<input type="number" id="duration">` | Appsmith Input widget with Number data type |
+| `roomBlocked` | yes / no | checkbox `id="blocked"` | Appsmith Switch widget |
+| `now` | time `HH:MM`, same day | `<input type="time" id="now">`, default `09:00` | Appsmith Input text widget, default `09:00`, validated as `HH:MM` |
+| `bookings` | fixed list: B1 10:00–11:00; B2 14:00–15:00 | Constant JavaScript array in the availability calculation | Static JavaScript object data in the app, not editable by the check form |
+| `isAvailable` | boolean `true` / `false` | Plain-text result output | Appsmith Text widget bound to the result |
+| `reasonCode` | one of the six exact codes | Plain-text result output | Appsmith Text widget bound to the result |
+| `message` | clear student-facing sentence | Plain-text result output | Appsmith Text widget bound to the result |
 
 ---
 
@@ -179,14 +179,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | start=11:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | | | | |
+| T2 | start=10:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `overlap` | | | | |
+| T3 | start=11:30, durationMinutes=60, roomBlocked=yes, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `room_blocked` | | | | |
+| T4 | start=11:30, durationMinutes=0, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `invalid_time` | | | | |
+| T5 | start=11:30, durationMinutes=121, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `too_long` | | | | |
+| T6 | start=08:00, durationMinutes=30, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `past_time` | | | | |
+| T7 | start=13:00, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | | | | |
+| T8 | Run T1–T7, then inspect bookings | Still exactly B1 10:00–11:00 and B2 14:00–15:00 · `unchanged` | | | | |
 
 ---
 
