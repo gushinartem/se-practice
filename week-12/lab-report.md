@@ -80,8 +80,8 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | time `HH:MM`, same day | `<input type="time" id="start">` | Appsmith Input text widget, validated as `HH:MM` |
-| `durationMinutes` | whole number of minutes | `<input type="number" id="duration">` | Appsmith Input widget with Number data type |
+| start | time `HH:MM`, same day | HTML time input with id `start` | Appsmith Input text widget, validated as `HH:MM` |
+| durationMinutes | whole number of minutes | HTML number input with id `duration` | Appsmith Input widget with Number data type |
 | `roomBlocked` | yes / no | checkbox `id="blocked"` | Appsmith Switch widget |
 | `now` | time `HH:MM`, same day | `<input type="time" id="now">`, default `09:00` | Appsmith Input text widget, default `09:00`, validated as `HH:MM` |
 | `bookings` | fixed list: B1 10:00–11:00; B2 14:00–15:00 | Constant JavaScript array in the availability calculation | Static JavaScript object data in the app, not editable by the check form |
@@ -374,7 +374,7 @@ The code build used no paid hosting or dependencies. Appsmith's Free Cloud plan 
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
 I recommend the code-based build for this fixed-data checker. Both versions passed 8/8 cases, so correctness alone does not distinguish them. The code version is split into validation, availability, and UI files, and the hostile-input check confirmed textContent output. Appsmith also passed and its public switch was off, but the build depends on Appsmith's editor and export format. I cannot claim a time advantage: the phase split was not recorded, and §7.1 only has an estimated 180-minute total.
 
@@ -384,7 +384,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L7 | The retrospective estimate was about 180 minutes total across both builds, but the setup, implementation, debugging, and testing phase split was not recorded. I have not invented per-phase times. |
 
 ---
 
@@ -398,5 +398,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      all data', which I marked unsupported: nothing on the free plan's settings page says so. Setup
      took 34 minutes against 6." -->
 
-<!-- Write your reflection below this line -->
+I produced the plain HTML/JavaScript build, its tests, and the Appsmith rule script. The first Appsmith editing attempt put code into the result widget by mistake; I corrected that binding before exporting and tested the actual button. T2 returned `overlap` in both builds. T7 returned `available` when the requested interval ended exactly as B2 began, confirming the touching-time rule. I also tried `abc`, `-5`, and an image-with-onerror string in each app. Invalid values returned `invalid_time` or were blocked by browser controls; no image or alert appeared. Both builds passed T1–T8, and the static B1/B2 data stayed unchanged. I estimate roughly 180 minutes overall, but phase times were not recorded, so I cannot claim either approach was faster. `npm audit` reported `ENOLOCK` because the code app has no lockfile.
 

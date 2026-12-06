@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Codex | GPT-6 (version not displayed) | code-based build, Appsmith JavaScript workflow, security review, and report (Tasks 3–4, 7) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lowcode/appsmith-export.json, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png, evidence/lowcode-working.png, evidence/security-code.png, evidence/security-lowcode.png |
+| Codex | GPT-6 (version not displayed) | code-based build, Appsmith JavaScript workflow, security review, reflection draft, and report (Tasks 3–4, 7, 9) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lowcode/appsmith-export.json, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png, evidence/lowcode-working.png, evidence/security-code.png, evidence/security-lowcode.png |
 | Appsmith | Free Cloud; built-in AI not used | low-code build using the visual editor and a JavaScript Object (Task 4) | lowcode/appsmith-export.json, evidence/lowcode-working.png |
 | Codex | GPT-6 (version not displayed) | comparison using the deck's prompt, evidence analysis and recommendation (Task 8) | lab-report.md, AI_USAGE.md |
 
@@ -17,20 +17,19 @@ including anything an AI tool produced.
 
 **No booking rule was changed to make one build pass:** yes
 
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes / no
+**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes
 
-**I tested only my own builds and my own account in §8:** yes / no
+**I tested only my own builds and my own account in §8:** yes
 
-**I labelled every claim in §9.3 after checking it myself:** yes / no
+**I labelled every claim in §9.3 after checking it myself:** yes
 
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** yes / no
+**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** no
 <!-- If "yes": which one, the exact model, and for which section. -->
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything I accepted from the AI without fully understanding it:** The Appsmith export contains generated metadata that I did not inspect field by field; I checked the app logic, privacy flag, datasource list, and tested behavior.
 
-Signed: <your name>
-Date:
+Signed: Artem Guchshin
+Date: 2026-12-06
 
