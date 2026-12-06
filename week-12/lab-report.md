@@ -252,14 +252,14 @@ None. The app is a real Appsmith draft and its button executes the JavaScript Ob
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | start=11:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | | | | |
-| T2 | start=10:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `overlap` | | | | |
-| T3 | start=11:30, durationMinutes=60, roomBlocked=yes, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `room_blocked` | | | | |
-| T4 | start=11:30, durationMinutes=0, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `invalid_time` | | | | |
-| T5 | start=11:30, durationMinutes=121, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `too_long` | | | | |
-| T6 | start=08:00, durationMinutes=30, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `past_time` | | | | |
-| T7 | start=13:00, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | | | | |
-| T8 | Run T1–T7, then inspect bookings | Still exactly B1 10:00–11:00 and B2 14:00–15:00 · `unchanged` | | | | |
+| T1 | start=11:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | `true` · `available` | PASS | `true` · `available` | PASS |
+| T2 | start=10:30, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `overlap` | `false` · `overlap` | PASS | `false` · `overlap` | PASS |
+| T3 | start=11:30, durationMinutes=60, roomBlocked=yes, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Unavailable · `room_blocked` | `false` · `room_blocked` | PASS | `false` · `room_blocked` | PASS |
+| T4 | start=11:30, durationMinutes=0, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `invalid_time` | `false` · `invalid_time` | PASS | `false` · `invalid_time` | PASS |
+| T5 | start=11:30, durationMinutes=121, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `too_long` | `false` · `too_long` | PASS | `false` · `too_long` | PASS |
+| T6 | start=08:00, durationMinutes=30, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | validation error · `past_time` | `false` · `past_time` | PASS | `false` · `past_time` | PASS |
+| T7 | start=13:00, durationMinutes=60, roomBlocked=no, now=09:00, bookings=B1 10:00–11:00 and B2 14:00–15:00 | Available · `available` | `true` · `available` | PASS | `true` · `available` | PASS |
+| T8 | Run T1–T7, then inspect bookings | Still exactly B1 10:00–11:00 and B2 14:00–15:00 · `unchanged` | unchanged — B1 10:00–11:00 and B2 14:00–15:00 | PASS | unchanged — B1 10:00–11:00 and B2 14:00–15:00 after T1–T7 | PASS |
 
 ---
 
