@@ -183,18 +183,23 @@ The project files remained unchanged, so AC1–AC4 are covered by the passing te
 
 How you made sure the assistant could not modify files, and what it was given:
 
-<!-- Write below this line -->
+I kept the review read-only in this chat: the assistant was asked to suggest candidates only, without commands or edits. The review used the project files as read-only context. I captured SHA-256 hashes for every file under `project/` before and after the review; all nine hashes matched. I did not run `git status` because my workflow instructions prohibit every Git command. After the review answer, I opened the cited files and ran one reproduction command to investigate the candidates.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+Read-only review of project/AGENTS.md, README.md, package.json, build.cjs, validation.js, availability.js, ui.js, index.html and tests.cjs. Do not edit files or run commands, and do not claim test results. Identify at least five specific candidate risks spanning correctness, maintainability, security, dependency and agent operations. For each, cite a path and line or configuration evidence, and state what should be checked before treating it as confirmed. Do not invent project features or evidence.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+1. Correctness candidate — `validation.js:8-10` reads fields from `input` without checking that the object exists. A null or undefined request may throw instead of returning a validation result.
+2. Maintainability candidate — `availability.js:16-38` combines request validation, the blocked-room rule, overlap detection and message creation in one function. The order of these checks is coupled.
+3. Security candidate to verify — confirm the UI renders result messages as text. If it interprets a message as HTML, user-controlled content could become markup.
+4. Dependency candidate — `package.json` does not pin runtime versions. Check whether this matters; it lists no third-party packages.
+5. Agent-operations candidate — no CI workflow is present under `project/`, so project checks may not run automatically on pushes.
+These are candidates, not confirmed findings. No commands were run and no files were changed for this response.
 ```
 
 ### 5.2 The findings, investigated
@@ -204,11 +209,11 @@ At least **five**, across at least **three** categories: `correctness`, `maintai
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Null request may throw instead of returning a validation error. | correctness | Ran `node -e` calling `checkAvailability(null)`; it printed a `TypeError`. | confirmed | `validation.js:8-10` dereferences `input`; command output: `TypeError: Cannot read properties of null (reading 'start')`. |
+| 2 | Availability rules and result formatting are combined in one function. | maintainability | Opened `availability.js:16-38`. | confirmed | The function validates, checks blocked state and overlap, and creates all result messages. |
+| 3 | A result message could be interpreted as HTML and allow markup injection. | security | Opened `ui.js:11-13` and followed the output sinks. | unsupported | All three result fields use `textContent`; the file has no `innerHTML` sink. |
+| 4 | Runtime/dependency versions may be unpinned. | dependency | Opened `package.json` and checked the project file list. | unsupported | `package.json` contains scripts only and no third-party dependency declarations; there is nothing external to pin. |
+| 5 | Project checks do not run automatically on pushes. | agent operations | Inspected the project tree for workflow files. | confirmed | No `.github/workflows` directory or CI configuration is present under `project/`. |
 
 ---
 
