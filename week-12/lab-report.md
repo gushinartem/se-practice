@@ -311,14 +311,14 @@ I estimate that the work took about 180 minutes total across both builds. I did 
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Checked HH:MM and duration validation; confirmed the code page writes results with `textContent`. In Appsmith, checked the ordered JS validation and Text2 result binding. | ok | ok | `app/validation.js`, `app/ui.js`, `lowcode/appsmith-export.json`, `evidence/security-code.png`, `evidence/security-lowcode.png` |
+| Permissions and public sharing | The code build ran only on localhost. Appsmith's Share dialog showed public access off; no invites or deployment were made. Workspace membership grants access to workspace apps; I did not inspect other members. | ok | ok | Local URL `127.0.0.1:8765`; `lowcode/appsmith-export.json` has `isPublic: false`; Share dialog public toggle was off. |
+| Secrets | Searched the project source and export for credentials and key-like strings. No user-provided secrets or tokens are used; the Appsmith app has no configured connector credentials. The Appsmith editor itself displayed its own invisible CAPTCHA component, which is not configured by or included as a key in the app export. | ok | ok | `app/`; `lowcode/appsmith-export.json`; sanitized evidence screenshots |
+| Connector access | Both builds use only fixed fictional booking values; neither calls a database or API. | n/a | n/a | `lowcode/appsmith-export.json` has an empty `datasourceList`; code booking values are in `app/availability.js`. |
+| Dependency and platform updates (SCA) | Ran `npm audit --prefix app`; npm returned `ENOLOCK` because this dependency-free app has no lockfile. Appsmith Cloud is vendor-managed; Appsmith's [managed hosting guidance](https://docs.appsmith.com/getting-started/setup/best-practices) assigns platform maintenance to Appsmith. | n/a | n/a | No `package.json` or lockfile; `npm audit` output was `ENOLOCK`; no custom libraries in the Appsmith export; [Appsmith managed hosting guidance](https://docs.appsmith.com/getting-started/setup/best-practices). |
+| Safe manual runtime checks (DAST) | Typed `abc`, `-5` and `<img src=x onerror=alert(1)>` into my own running builds. Code's number/time controls rejected nonnumeric markup; `-5` returned `invalid_time`. Appsmith returned `invalid_time` for the attempted invalid values; the markup stayed text, no image was inserted and no alert opened. | ok | ok | `evidence/security-code.png`, `evidence/security-lowcode.png`; `app/ui.js` uses `textContent`; Appsmith export and live editor result |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
