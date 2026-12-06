@@ -331,25 +331,35 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | §6: every T1–T8 verdict is PASS on both builds. These are the assignment's eight cases only. |
+| Build and repair time | Not measured by phase | Not measured by phase | §7.1 records a retrospective estimate of about 180 minutes total, without a build or phase split. |
+| Customization | Directly edit the plain HTML and JavaScript files. | Adjust widgets visually and rules in the JavaScript Object; configuration remains tied to Appsmith's export format. | `app/`; `lowcode/appsmith-export.json`; §7.3. |
+| Security controls | Browser input constraints, explicit validation, and `textContent`; served only locally during this lab. | JavaScript validation and a text output; app public access off and no datasource configured. Neither build received a production security assessment. | §8; `app/validation.js`, `app/ui.js`, `lowcode/appsmith-export.json`. |
+| Versioning / portability | Plain project files and tests can be reviewed and committed directly. | Appsmith export JSON can be committed, but restoring/editing it depends on Appsmith and its export schema. | §7.3; `lowcode/appsmith-export.json`. |
+| Ongoing cost | No paid tools or application dependencies used; hosting was not used or priced. | Appsmith Free Cloud plan used at $0; future plan limits or changes were not assessed. | §1; [Appsmith pricing](https://www.appsmith.com/pricing). |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
-`````text
-(paste here)
+```text
+Context supplied: the shared contract in §3, the T1–T8 observed results in §6, the effort and review information in §7, and the security checklist in §8.
+
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
 The answer, unedited:
 
-`````text
-(paste here)
+```text
+Both builds passed all eight listed acceptance cases. That supports correctness for the tested inputs and fixed bookings, but it does not establish production readiness, concurrent-request behavior, or behavior outside T1–T8.
+
+The code build is easier to inspect as ordinary source files: validation, availability rules, UI output, and tests are separate. Appsmith also exposes its JavaScript rule and widgets for review, but its exported JSON is less direct to read and depends on the Appsmith format for restoration.
+
+Both builds use explicit validation and plain-text output. The code page writes results through textContent; the Appsmith result comes from a text expression. The local hostile-input checks returned validation errors without creating an image or alert. The Appsmith app is not public and has no datasource, but workspace members may have access under workspace roles. Neither build was deployed for production or security-tested beyond this lab's own inputs.
+
+The code build has no third-party packages or lockfile, so npm audit could not run. Appsmith Cloud is vendor-managed; this lab did not independently verify its patch level. The Appsmith export is useful for backup and version control, but its portability outside Appsmith was not demonstrated.
+
+The code build used no paid hosting or dependencies. Appsmith's Free Cloud plan was used at $0. No phase-level time records are available, so the evidence does not support a claim that one build was faster. For a small fixed-data checker, I would favor the code build for direct review and portability, while keeping the Appsmith build as a working alternative if its editor workflow is preferred.
 ```
 
 ### 9.3 Its claims, checked
@@ -358,15 +368,15 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both builds passed all eight listed cases. | Compared every verdict in §6 with the recorded code test output and Appsmith run results. | confirmed |
+| The Appsmith app is not public and has no datasource. | Checked the Share dialog's public toggle and `exportedApplication.isPublic`; parsed `datasourceList` in the exported JSON (empty). | confirmed |
+| Plain source files are more direct to review and move than the Appsmith export JSON. | Inspected the separated `app/` files and the Appsmith JSON export. This is a maintainability judgment; portability outside Appsmith was not tested. | plausible |
 
 ### 9.4 My recommendation
 
 **Recommended:** code-based / low-code
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+I recommend the code-based build for this fixed-data checker. Both versions passed 8/8 cases, so correctness alone does not distinguish them. The code version is split into validation, availability, and UI files, and the hostile-input check confirmed textContent output. Appsmith also passed and its public switch was off, but the build depends on Appsmith's editor and export format. I cannot claim a time advantage: the phase split was not recorded, and §7.1 only has an estimated 180-minute total.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 

@@ -8,7 +8,7 @@ including anything an AI tool produced.
 | --- | --- | --- | --- |
 | Codex | GPT-6 (version not displayed) | code-based build, Appsmith JavaScript workflow, security review, and report (Tasks 3–4, 7) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lowcode/appsmith-export.json, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png, evidence/lowcode-working.png, evidence/security-code.png, evidence/security-lowcode.png |
 | Appsmith | Free Cloud; built-in AI not used | low-code build using the visual editor and a JavaScript Object (Task 4) | lowcode/appsmith-export.json, evidence/lowcode-working.png |
-| | | the comparison, with the deck's comparison prompt (Part 8) | none — a chat |
+| Codex | GPT-6 (version not displayed) | comparison using the deck's prompt, evidence analysis and recommendation (Task 8) | lab-report.md, AI_USAGE.md |
 
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes
 <!-- Name anything you accepted without reading. -->
