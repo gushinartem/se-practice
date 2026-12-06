@@ -39,11 +39,16 @@ grader find your answers by them. You can add rows to any table, but never remov
 The command you ran and its **real** output, before any change. A project with no checks yet: write
 `none:` and why, in the block.
 
-```text
+`````text
 none: this fresh plain HTML/JavaScript starting point has no existing checks or test runner.
 Command used to run the page: `python -m http.server 8765`
 Real server output:
-`GET /app/ HTTP/1.1` 200; `GET /favicon.ico HTTP/1.1` 404 (no favicon is included).
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:25] "GET /app/ HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:27] code 404, message File not found
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:27] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:58] "GET /app/ HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:58] code 404, message File not found
+::ffff:127.0.0.1 - - [06/Dec/2026 14:53:58] "GET /favicon.ico HTTP/1.1" 404 -
 ```
 
 ### 2.3 The baseline screenshot
@@ -92,30 +97,58 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `app/validation.js` — `SmartCampusValidation.validateRequest` | Checks HH:MM times, positive whole-minute duration, end-of-day bound, future start, and 120-minute maximum in contract order. |
+| Availability calculation | `app/availability.js` — `SmartCampusAvailability.checkAvailability` | Holds immutable B1/B2 data and applies blocked-room and strict overlap rules, returning all three outputs. |
+| UI display | `app/index.html` and `app/ui.js` — submit handler | Collects the four inputs and writes `isAvailable`, `reasonCode`, and message with `textContent`; responsive layout. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+From the project root: python -m http.server 8765
+Open http://127.0.0.1:8765/app/
+Run tests from the project root: node --test app/tests.cjs
 ```
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+The shared contract supplied was README §3: the fixed data, SC1–SC6, field names, rule order, reason codes, and T1–T8.
+
+What I sent, exactly (the deck's prompt with [environment] replaced):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (plain HTML/JavaScript). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+The assistant's answer, pasted unedited (its description of each changed file is enough if the code is long):
 
 ```text
-(paste here)
+Implemented a plain HTML/JavaScript checker with separate validation, availability calculation, and UI display files. It uses fixed, immutable fictional bookings B1 and B2, applies the contract's validation and availability rule order, and displays isAvailable, reasonCode, and a plain-text message. The responsive layout was adjusted after the first narrow capture showed horizontal overflow.
+
+Files:
+- app/validation.js: validates HH:MM times and duration, returning invalid_time, past_time, or too_long in contract order.
+- app/availability.js: holds immutable B1/B2 data and returns room_blocked, overlap, or available with the decision and message.
+- app/index.html and app/ui.js: provide responsive controls and render output using textContent.
+- app/tests.cjs: dependency-free Node tests for T1–T8.
+
+Limitations: the data and current time are fictional and local to this page; there is no login, persistence, or production database.
+
+Test command: node --test app/tests.cjs
+✔ T1: a free interval is available (1.2877ms)
+✔ T2: an overlapping interval is unavailable (0.1502ms)
+✔ T3: a blocked room is unavailable (0.141ms)
+✔ T4: zero duration is invalid (0.993ms)
+✔ T5: a duration over 120 minutes is too long (0.2756ms)
+✔ T6: a past start is rejected (0.2536ms)
+✔ T7: an interval touching B2 does not overlap (0.1446ms)
+✔ T8: checks do not mutate the fixed bookings (1.0838ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.9477
 ```
 
 ### 4.4 Every changed file, decided
@@ -124,13 +157,15 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `app/validation.js` | Added input parsing and ordered validation | accept | It follows the contract and returns clear validation messages. |
+| `app/availability.js` | Added fixed B1/B2 data and deterministic availability rules | accept | It preserves the touching-time boundary and does not mutate bookings. |
+| `app/index.html` | Replaced baseline form with the Week 12 controls and responsive page | accept | It exposes the required inputs and outputs and fits the narrow capture. |
+| `app/ui.js` | Added submit handling and plain-text output rendering | accept | It keeps presentation separate and uses `textContent` for output. |
+| `app/tests.cjs` | Added eight dependency-free tests | accept | The real `node --test` run passed T1–T8. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
+`evidence/code-desktop.png` shows the completed page at 1280 px. `evidence/code-narrow.png` shows a 476 CSS-pixel viewport using the browser's narrow-window minimum; fields stack and the complete card stays visible. The first 390-pixel capture clipped horizontally, so I bounded the mobile layout and recaptured at the browser's 476 CSS-pixel minimum.
 
 ---
 
@@ -266,13 +301,13 @@ implementation + debugging from §7.1, in minutes.
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
-```text
+`````text
 (paste here)
 ```
 
 The answer, unedited:
 
-```text
+`````text
 (paste here)
 ```
 

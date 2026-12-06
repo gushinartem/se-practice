@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the code-based build, with the deck's implementation prompt (Task 3) | |
+| Codex | GPT-6 (version not displayed) | code-based build and report, using the deck's implementation prompt (Task 3) | app/index.html, app/validation.js, app/availability.js, app/ui.js, app/tests.cjs, lab-report.md, AI_USAGE.md, evidence/code-desktop.png, evidence/code-narrow.png |
 | | | the low-code build: the builder's own AI, if you used it (Task 4) | |
 | | | the comparison, with the deck's comparison prompt (Part 8) | none — a chat |
 
