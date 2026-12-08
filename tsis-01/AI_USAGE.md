@@ -6,7 +6,7 @@ including anything an AI tool produced. Every claim on your website is yours.
 
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
+| Codex desktop | Model and account plan not displayed | Requirements, design, and first version (Tasks 1–4) | `report.md`, `defense-notes.md`, `design/`, `site/` |
 | | | agentic review (Task 7) | |
 | | | translations (Task 5), if any | |
 | | | | |

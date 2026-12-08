@@ -45,3 +45,11 @@ This checkpoint is a requirements and content policy, not a working website. The
 - **Trade-offs:** one page is straightforward to deploy and maintain but can become long; a shared translation object avoids duplicated markup but requires JavaScript for switching. These choices match the small scope and static-host constraint.
 
 Be prepared to point to `design/wireframe-mobile.svg` and explain how its stacked sections address AC-05, then trace AC-04 through `design/behaviour.mmd`.
+
+## CP3 prototype explanation
+
+The first output was committed unchanged as `153cd10`; its purpose is to preserve a baseline before corrections. The subsequent cleanup removed text that implied a verified biography and a public contact channel existed when they had not been supplied. The current public-facing facts were supplied by Artem: his display name, KBTU Computer Science major, guitar interest, an e-commerce project using ASP.NET and a database, and his goal of becoming a senior developer. The previous school name and contact details are omitted at his request.
+
+The page is plain HTML, CSS, and JavaScript. `index.html` supplies the semantic sections and language buttons; `styles.css` controls the desktop grid and stacks it on narrow screens; `app.js` stores the three parallel translations in one object and applies them to the existing page. `setLanguage` changes the HTML `lang`, page title, description, labels, and active button. It updates text in place, so it does not navigate away from the current section. The optional `sessionStorage` preference lasts only for the browser session and falls back to Kazakh if storage is unavailable. There is no server-side code, database, form endpoint, or visitor-data collection.
+
+The contact section clearly states that contact details are not published. This respects the student's privacy choice, but it means the contact-method requirement still needs either a later safe public link or an explained limitation at submission. The local smoke check proves the static server returned the page and script; it does not prove that the language controls or responsive layout work, so those require CP4 interaction and viewport tests.

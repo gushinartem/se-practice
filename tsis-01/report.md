@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
+| Vibe-coding platform and plan (`free` and its name) | Codex desktop; account plan not displayed in this session. |
+| Assistant (tool) | Codex |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static HTML, CSS, and JavaScript; no framework. |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, and English. |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free subdomain planned; subdomain not selected and site not deployed yet. |
 
 ---
 
@@ -30,10 +30,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- |
 | Target audience | KBTU classmates, instructors, and people considering my study or project work. |
 | User goals | Learn about my education, interests, projects, and future plans; switch language; find a safe contact route. |
-| Scope | A responsive personal portfolio with equivalent Kazakh, Russian, and English content, a language switch, project/skills information, and a short privacy statement. Personal facts and project claims will be added only after I verify them. |
+| Scope | A responsive personal portfolio with equivalent Kazakh, Russian, and English content, a language switch, education, interests, project/skills information, future plans, and a short privacy statement. A public contact method is excluded at the student's request. |
 | Constraints | Individual and distinctive work; free tools and hosting; no student ID, home address, phone, grades, or document scans; three complete languages; desktop and phone support; static hosting compatibility; source under 25 MB. |
-| Risks | Invented or inaccurate personal claims, accidental disclosure, incomplete translations, inaccessible/mobile-unfriendly layout, broken external links, and hosting/HTTPS limits. |
-| Exclusions | Login, collection of visitor data, paid services, private documents, grades, and information or photos about other people without permission. |
+| Risks | Invented or inaccurate personal claims, accidental disclosure, incomplete translations, inaccessible/mobile-unfriendly layout, no public contact route, broken external links, and hosting/HTTPS limits. |
+| Exclusions | Login, collection of visitor data, paid services, previous high-school name, public contact details, private documents, grades, and information or photos about other people without permission. |
 
 ### 2.2 Requirements
 
@@ -105,7 +105,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
 | CP2 Design | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
-| CP3 Prototype | 2026-12-08 | Pending first-output commit | None | Created the first local static prototype with translated sections, responsive styling, and language controls. |
+| CP3 Prototype | 2026-12-08 | First output: `153cd10`; CP3 refinements pending commit | None | Committed the first output unchanged, then removed unsupported generic claims and added the student's supplied name, major, interest, project description, and career goal. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -120,11 +120,11 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Introduction and metadata | yes | yes | yes | Written for this site by the student; personal facts must be verified by the student | Original text; student approval required before publication |
-| Education and major | yes | yes | yes | Student supplies accurate facts | Original text; student approval required before publication |
-| Interests and extracurricular activities | yes | yes | yes | Student supplies accurate facts | Original text; student approval required before publication |
-| Projects, skills, and future plans | yes | yes | yes | Student supplies only completed or clearly labelled planned work | Original text; student approval required before publication |
-| Contact and privacy statement | yes | yes | yes | Written for this site; student selects a public contact method | Original text; no unnecessary personal data |
+| Introduction and metadata | yes | yes | yes | Display name and biography supplied by Artem Guchshin; translations written for this site | Original text; approved by the student for publication |
+| Education and major | yes | yes | yes | Artem Guchshin supplied KBTU and Computer Science; previous school name intentionally omitted | Original text; student-approved facts; school-name privacy choice |
+| Interests and extracurricular activities | yes | yes | yes | Artem Guchshin supplied playing guitar | Original text; student-approved |
+| Projects, skills, and future plans | yes | yes | yes | Artem Guchshin supplied an e-commerce project using ASP.NET and a database, and the goal of becoming a senior developer | Original text; description kept limited to facts supplied |
+| Contact and privacy statement | yes | yes | yes | Privacy statement written for this site; student chose not to publish a contact method | Original text; contact detail intentionally omitted |
 
 ### 3.2 Personal details
 
@@ -133,16 +133,19 @@ language version exists (`n/a` for an image without text).
 | Detail | Decision | Why |
 | --- | --- | --- |
 | Student ID | omitted | It is a private identifier and the brief prohibits publishing it, including in the subdomain. |
+| Previous high-school name | omitted | The student chose not to publish it. |
+| Public contact details | omitted | The student chose not to publish a contact link or e-mail. |
 | Home address | omitted | It is unnecessary for a portfolio and creates physical privacy risk. |
 | Phone number | omitted | It exposes direct personal contact data; use a professional contact route instead. |
 | Grades and transcripts | omitted | They are private academic records and not needed to explain skills. |
 | Education, interests, and project descriptions | public | Publish only accurate, non-sensitive information the student is comfortable sharing. |
+| Display name and KBTU major | public | Supplied by the student and approved for the portfolio. |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | A page or URL could expose private identifiers or contact/location details. | Exclude ID, address, phone, grades, and documents; inspect both site content and chosen subdomain before launch. |
+| Oversharing | A page or URL could expose private identifiers or contact/location details. | Exclude ID, address, phone, grades, documents, previous school name, and public contact details; inspect site content and chosen subdomain before launch. |
 | Copyright | A copied image, font, or template may lack permission or attribution. | Prefer original text/assets or clearly licensed resources; record source, owner, and licence in the inventory. |
 | False claims | AI-generated biography could claim achievements or experience that did not happen. | Student verifies every personal statement; omit unknown facts and label future plans as plans. |
 | Bias in generated text | Generated wording may stereotype or overstate the author's identity or abilities. | Review each language for respectful, accurate wording and remove unsupported descriptions. |
@@ -150,7 +153,7 @@ language version exists (`n/a` for an image without text).
 
 ### 3.4 Contact method
 
-The contact method will be a professional profile link or a dedicated professional e-mail selected by the student before launch. The site will not publish a phone number or home address. The final choice must be checked for unwanted personal data before it is made public.
+The student chose not to publish a contact link or e-mail. The site does not expose a phone number or home address and does not collect visitor data. This protects contact privacy but leaves FR-06 and AC-06 unmet until the student chooses a safe public contact route.
 
 ---
 
@@ -214,7 +217,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** pending the required student commit of `site/`.
+**First usable output, committed unchanged:** `153cd10` (`tsis-01: first AI output, unchanged`).
 
 The exact initial prompt:
 
@@ -222,7 +225,7 @@ The exact initial prompt:
 Read README.md Tasks 3 and 4, report.md §4, and files in design/. Generate the first usable local prototype in site/ as a static one-page personal portfolio in Kazakh, Russian, and English. Use semantic HTML, CSS, and plain JavaScript, preserve section position when switching language, support 320px+ screen widths, use no external dependencies or invented personal claims, and add site/README.md and site/AGENTS.md with scope, commands, conventions, and acceptance criteria.
 ```
 
-The prototype is local and not deployed. Risks at this stage: personal details and the final public contact link have not yet been supplied, the section text is generic, and the hosted HTTPS behavior and cross-device layout have not been checked.
+The prototype is local and not deployed. Remaining risks: the previous school name and a public contact method are intentionally omitted; the content uses three translations that still need the student's language review; hosted HTTPS behavior and cross-device rendering remain unchecked. The local smoke check returned HTTP 200 for the page and JavaScript, and `node --check site/app.js` exited successfully. These checks do not verify interaction or visual layout.
 
 ### 5.2 Clean-up of the generated code
 
@@ -231,11 +234,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Inspected HTML hooks and JavaScript selectors/handlers; none identified. |
+| Placeholder text | Found generic claims about verified studies, completed projects, and a contact channel; after preserving the first output, replaced them with Artem's supplied name, major, guitar interest, ASP.NET/database project detail, career goal, and an accurate statement that he chose not to publish contact details. |
+| Fabricated claims | No achievement details were invented. The unsupported claim that a public professional channel was already in use was removed. |
+| Exposed secrets | Source review found no credentials, keys, or tokens; none removed. |
+| Unnecessary packages | No dependencies or package manager files were present; none removed. |
 
 ---
 
