@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Үш тілдегі жеке портфолио.">
+  <title>Жеке портфолио</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <a class="brand" href="#home" data-i18n="brand">Жеке портфолио</a>
+    <nav aria-label="Негізгі навигация" data-i18n-aria="navLabel">
+      <ul class="nav-list">
+        <li><a href="#education" data-i18n="navEducation">Білім</a></li>
+        <li><a href="#interests" data-i18n="navInterests">Қызығушылықтар</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Жобалар</a></li>
+        <li><a href="#plans" data-i18n="navPlans">Жоспарлар</a></li>
+        <li><a href="#contact" data-i18n="navContact">Байланыс</a></li>
+      </ul>
+    </nav>
+    <div class="language-picker" role="group" aria-label="Тілді таңдау" data-i18n-aria="languageLabel">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+      <button type="button" data-language="en" aria-pressed="false">ENG</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="intro-title">
+      <p class="eyebrow" data-i18n="eyebrow">Жеке портфолио</p>
+      <h1 id="intro-title" data-i18n="introTitle">Оқуым, қызығушылықтарым және жобаларым</h1>
+      <p class="hero-copy" data-i18n="introText">Бұл сайт білімім, қызығушылықтарым және жұмыс үлгілерім туралы ақпаратты үш тілде ұсынады.</p>
+      <a class="button-link" href="#projects" data-i18n="projectsLink">Жобаларды көру</a>
+    </section>
+    <div class="section-grid">
+      <section class="content-card" id="education"><p class="card-number">01</p><h2 data-i18n="educationTitle">Білім</h2><p data-i18n="educationText">Бұл бөлімде мектептегі және университеттегі оқуым туралы тексерілген мәлімет беріледі.</p></section>
+      <section class="content-card" id="interests"><p class="card-number">02</p><h2 data-i18n="interestsTitle">Қызығушылықтар мен қызмет</h2><p data-i18n="interestsText">Бұл бөлімде қызығушылықтарым, хоббиім және сабақтан тыс қызметім сипатталады.</p></section>
+      <section class="content-card" id="projects"><p class="card-number">03</p><h2 data-i18n="projectTitle">Жобалар мен дағдылар</h2><p data-i18n="projectText">Бұл бөлімде аяқталған жобаларым мен оларда қолданған дағдыларым туралы нақты ақпарат беріледі.</p></section>
+      <section class="content-card" id="plans"><p class="card-number">04</p><h2 data-i18n="plansTitle">Болашақ жоспарлар</h2><p data-i18n="plansText">Бұл бөлімде оқу мен мансапқа қатысты жоспарларым жазылады.</p></section>
+    </div>
+    <section class="contact-panel" id="contact">
+      <div><p class="eyebrow" data-i18n="contactEyebrow">Кері байланыс</p><h2 data-i18n="contactTitle">Байланыс және құпиялылық</h2></div>
+      <p data-i18n="contactText">Байланыс үшін кәсіби ашық арна қолданылады. Бұл сайт телефон нөмірін, мекенжайды немесе келушілер туралы деректерді жарияламайды.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span data-i18n="footer">Жеке портфолио · Қазақша · Русский · English</span><a href="#home" data-i18n="top">Жоғарыға</a></footer>
+</body>
+</html>

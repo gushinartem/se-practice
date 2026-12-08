@@ -104,8 +104,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
-| CP2 Design | 2026-12-08 | Not yet committed (user performs Git operations) | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
-| CP3 Prototype | | | | |
+| CP2 Design | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
+| CP3 Prototype | 2026-12-08 | Pending first-output commit | None | Created the first local static prototype with translated sections, responsive styling, and language controls. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -187,8 +187,8 @@ Home
 | --- | --- |
 | Page or component structure | One static page with semantic header/navigation, introduction, education, interests, project/skills, future plans, contact/privacy, and footer sections. |
 | Navigation | In-page links use section IDs; one compact navigation menu links to the main sections. |
-| Language switching | A small JavaScript language dictionary updates the visible text and document `lang` value. The current section fragment is preserved when switching. |
-| Storage | No visitor or personal data is stored by the site. Content is held in local static files; language preference can remain in the URL fragment or the session only if implementation needs it. |
+| Language switching | Buttons update text and the document `lang` value in place, so the current section and scroll position remain unchanged. |
+| Storage | Content is shipped as static files. The current language is stored in `sessionStorage` when available; the site gathers no visitor data. |
 
 ### 4.4 Design decisions
 
@@ -214,13 +214,15 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** pending the required student commit of `site/`.
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Read README.md Tasks 3 and 4, report.md §4, and files in design/. Generate the first usable local prototype in site/ as a static one-page personal portfolio in Kazakh, Russian, and English. Use semantic HTML, CSS, and plain JavaScript, preserve section position when switching language, support 320px+ screen widths, use no external dependencies or invented personal claims, and add site/README.md and site/AGENTS.md with scope, commands, conventions, and acceptance criteria.
 ```
+
+The prototype is local and not deployed. Risks at this stage: personal details and the final public contact link have not yet been supplied, the section text is generic, and the hosted HTTPS behavior and cross-device layout have not been checked.
 
 ### 5.2 Clean-up of the generated code
 

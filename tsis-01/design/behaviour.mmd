@@ -7,7 +7,7 @@ sequenceDiagram
     Text-->>Page: Return translated labels and content
     Page-->>Visitor: Render page and matching lang attribute
     Visitor->>Page: Choose another language
-    Page->>Page: Remember current section and update URL state
+    Page->>Page: Update existing text in place; keep current section and scroll position
     Page->>Text: Read strings for new language
     Text-->>Page: Return translated strings
     Page-->>Visitor: Update text, lang attribute, and preserve section
