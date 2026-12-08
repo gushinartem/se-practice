@@ -103,8 +103,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-08 | Not yet committed (user performs Git operations) | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
-| CP2 Design | | | | |
+| CP1 Requirements | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
+| CP2 Design | 2026-12-08 | Not yet committed (user performs Git operations) | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -159,29 +159,36 @@ The contact method will be a professional profile link or a dedicated profession
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home
+├── Introduction
+├── Education
+├── Interests and activities
+├── Projects and skills
+├── Future plans
+└── Contact and privacy
+    └── Language switch: kk / ru / en (available on every view)
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.svg` |
+| Mobile | `design/wireframe-mobile.svg` |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case or sequence | `design/behaviour.mmd` (sequence) |
+| Structure | component or class | `design/components.mmd` (component) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One static page with semantic header/navigation, introduction, education, interests, project/skills, future plans, contact/privacy, and footer sections. |
+| Navigation | In-page links use section IDs; one compact navigation menu links to the main sections. |
+| Language switching | A small JavaScript language dictionary updates the visible text and document `lang` value. The current section fragment is preserved when switching. |
+| Storage | No visitor or personal data is stored by the site. Content is held in local static files; language preference can remain in the URL fragment or the session only if implementation needs it. |
 
 ### 4.4 Design decisions
 
@@ -189,8 +196,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Use one responsive static page with in-page sections. | Separate pages for every section. | A single page keeps navigation and language parity simple and works on static hosting; very long pages can take more scrolling. |
+| 2 | Keep translations in a shared JavaScript object and switch text in place. | Duplicate the complete page for each language. | Shared structure avoids layout drift and simplifies fixes; JavaScript is needed for the switch, so the default page must remain readable if practical. |
 
 ### 4.5 Reused components
 
@@ -199,7 +206,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | No external templates, frameworks, icon sets, fonts, or libraries are planned. | Not applicable |
 
 ---
 

@@ -33,4 +33,15 @@ Be ready to explain:
 
 ## Current limits
 
-This checkpoint is a requirements and content policy, not a working website. The actual identity, verified biographical facts, chosen contact link, implementation, tests, screenshots, and deployment are future checkpoint work. No commit hash is recorded yet because the student performs Git operations.
+This checkpoint is a requirements and content policy, not a working website. The actual identity, verified biographical facts, chosen contact link, implementation, tests, screenshots, and deployment are future checkpoint work. Commit IDs are recorded only when the student supplies them because the student performs Git operations.
+
+## CP2 design choices
+
+- **Sitemap:** one page is organized into the sections already required by the baseline. A visitor can scan the section list and jump to the relevant information.
+- **Desktop and mobile wireframes:** the desktop drawing uses a two-column arrangement for related sections; the phone drawing stacks them vertically so the content remains readable at narrow widths. These are low-fidelity layout plans, not finished visual styling.
+- **Behaviour diagram:** the sequence shows how a visitor's language choice reads the selected strings, updates the page language, and preserves the current section. This makes the language requirement concrete for implementation and testing.
+- **Component diagram:** the component map separates content, language behavior, navigation, and responsive styling. It describes responsibilities without requiring a framework or server.
+- **Static storage:** content is shipped as files with the site, so no database or visitor-data storage is needed. The selected language can be represented in the URL or session as the implementation is finalized.
+- **Trade-offs:** one page is straightforward to deploy and maintain but can become long; a shared translation object avoids duplicated markup but requires JavaScript for switching. These choices match the small scope and static-host constraint.
+
+Be prepared to point to `design/wireframe-mobile.svg` and explain how its stacked sections address AC-05, then trace AC-04 through `design/behaviour.mmd`.
