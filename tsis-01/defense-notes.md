@@ -1,0 +1,36 @@
+# Defence Notes — CP1 Requirements
+
+This guide explains the decisions recorded for Checkpoint 1. It is a study aid; the student should be able to restate and defend each choice in their own words.
+
+## What CP1 establishes
+
+CP1 creates a baseline before implementation. It identifies the intended visitors and their goals, sets the site's boundaries, and gives each requirement an ID so that later design and tests can refer back to it. It also records a content and privacy policy before any personal content is published.
+
+## Baseline and requirements
+
+- **Audience and goals:** classmates, instructors, and other interested visitors need to learn about the author's education and work, switch language, and find a safe contact route. These goals define what the site needs to provide.
+- **Scope and exclusions:** the site is a small portfolio, rather than an account-based application. No login or visitor-data collection is needed for the stated goals. Excluding these features reduces implementation and security burden.
+- **Functional requirements (FR):** these describe observable things a visitor can do or find: read the sections, switch language, and use the site on a phone or desktop.
+- **Non-functional requirements (NFR):** these set quality constraints. The six rows cover all seven required qualities: responsiveness, usability, accessibility, privacy, security, performance, and maintainability. Measurable criteria make later checks less subjective.
+- **Stories and acceptance criteria:** each story is a visitor goal. Given/When/Then states the starting condition, action, and observable result. Stable IDs let tests trace back to the original need.
+- **Two iterations:** iteration 1 establishes requirements and verifies content/privacy; iteration 2 implements the portfolio. This puts content accuracy and design foundations before building.
+
+## Content, privacy, and ethics
+
+The inventory lists the essential content categories in all three required languages. Personal details are not invented here: the student must supply and verify biography, education, and project facts before publication. Student ID, address, phone number, grades, and documents are omitted because the assignment forbids or does not need them. A public professional contact route can serve visitors without exposing those details.
+
+The five risk rows cover accidental disclosure, intellectual property, false claims, biased generated wording, and account security. The mitigations are practical checks tied to the risks: verify facts, record asset licences, review language, and keep credentials out of the repository.
+
+## How to defend the requirements
+
+Be ready to explain:
+
+1. Which visitor goals led to each major section of the site?
+2. How does AC-04 prove language switching preserves the visitor's place?
+3. How will you check the 320-pixel responsive requirement and keyboard access?
+4. Why are student ID, address, phone, grades, and documents excluded?
+5. Which personal claims and contact details did you personally verify before release?
+
+## Current limits
+
+This checkpoint is a requirements and content policy, not a working website. The actual identity, verified biographical facts, chosen contact link, implementation, tests, screenshots, and deployment are future checkpoint work. No commit hash is recorded yet because the student performs Git operations.
