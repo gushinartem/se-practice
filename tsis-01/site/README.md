@@ -2,7 +2,7 @@
 
 ## Scope
 
-A small static personal portfolio prototype with Kazakh, Russian, and English text, section navigation, responsive layout, and a privacy note. Personal biography and contact information must be supplied and verified by the student before publication. The site has no login, backend, or visitor-data collection.
+A small static personal portfolio with Kazakh, Russian, and English text, section navigation, responsive layout, and a privacy note. The biography is based on facts supplied by Artem and must remain student-verified. The previous-school name and public contact details are intentionally omitted at his request. The site has no login, backend, or visitor-data collection.
 
 ## Run
 

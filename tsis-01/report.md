@@ -13,8 +13,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Codex desktop; account plan not displayed in this session. |
-| Assistant (tool) | Codex |
+| Vibe-coding platform and plan (`free` and its name) | ChatGPT; free plan. |
+| Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static HTML, CSS, and JavaScript; no framework. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, and English. |
@@ -103,10 +103,10 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
-| CP2 Design | 2026-12-08 | Committed and pushed by student (hash not supplied) | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
-| CP3 Prototype | 2026-12-08 | First output: `153cd10`; CP3 refinements pending commit | None | Committed the first output unchanged, then removed unsupported generic claims and added the student's supplied name, major, interest, project description, and career goal. |
-| CP4 Quality | | | | |
+| CP1 Requirements | 2026-12-08 | `b2acb3b` | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
+| CP2 Design | 2026-12-08 | `dea4a5b` | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
+| CP3 Prototype | 2026-12-08 | First output: `153cd10`; CP3 refinement: `110e13f` | None | Committed the first output unchanged, then removed unsupported generic claims and added the student's supplied name, major, interest, project description, and career goal. |
+| CP4 Quality | 2026-12-08 | Pending CP4 commit | None | Added the three-language inventory, six-criterion traceability, 13 local tests, security review, and agentic code review; recorded the omitted contact route and lack of deployment as limitations. |
 | CP5 Launch | | | | |
 
 ---
@@ -225,7 +225,7 @@ The exact initial prompt:
 Read README.md Tasks 3 and 4, report.md §4, and files in design/. Generate the first usable local prototype in site/ as a static one-page personal portfolio in Kazakh, Russian, and English. Use semantic HTML, CSS, and plain JavaScript, preserve section position when switching language, support 320px+ screen widths, use no external dependencies or invented personal claims, and add site/README.md and site/AGENTS.md with scope, commands, conventions, and acceptance criteria.
 ```
 
-The prototype is local and not deployed. Remaining risks: the previous school name and a public contact method are intentionally omitted; the content uses three translations that still need the student's language review; hosted HTTPS behavior and cross-device rendering remain unchecked. The local smoke check returned HTTP 200 for the page and JavaScript, and `node --check site/app.js` exited successfully. These checks do not verify interaction or visual layout.
+The prototype is local and not deployed. Remaining risks: the previous school name and a public contact method are intentionally omitted; the Kazakh and Russian translations were reviewed and approved by Artem on 2026-12-09; hosted HTTPS behavior and cross-device rendering remain unchecked. The local smoke check returned HTTP 200 for the page and JavaScript, and `node --check site/app.js` exited successfully. These checks do not verify interaction or visual layout.
 
 ### 5.2 Clean-up of the generated code
 
@@ -251,23 +251,27 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Main navigation | navigation | Білім · Қызығушылықтар · Жобалар · Жоспарлар · Байланыс | Образование · Интересы · Проекты · Планы · Контакты | Education · Interests · Projects · Plans · Contact |
+| Language selector | button | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG |
+| Project call to action | button/link | Жобаларды көру | Посмотреть проекты | View projects |
+| Page title | metadata | Artem Guchshin — Жеке портфолио | Artem Guchshin — Личное портфолио | Artem Guchshin — Personal Portfolio |
+| Page description | metadata | Artem Guchshin-нің үш тілдегі жеке портфолиосы. | Личное портфолио Artem Guchshin на трёх языках. | A three-language personal portfolio by Artem Guchshin. |
+| Introduction | content | Мен ҚБТУ-да компьютерлік ғылымдар (Computer Science) мамандығында оқимын, гитарада ойнағанды ұнатамын және болашақта аға әзірлеуші болуды мақсат етемін. | Я учусь на специальности «Компьютерные науки» (Computer Science) в КБТУ, люблю играть на гитаре и стремлюсь стать старшим разработчиком. | I study Computer Science at KBTU, enjoy playing guitar, and aim to become a senior developer. |
+| Education | content | Мен ҚБТУ-да компьютерлік ғылымдар (Computer Science) мамандығында оқимын. Бұрынғы мектебімнің атауын жарияламауды таңдадым. | Я учусь на специальности «Компьютерные науки» (Computer Science) в КБТУ. Название предыдущей школы я решил не публиковать. | I study Computer Science at KBTU. I have chosen not to publish the name of my previous school. |
+| Interests | content | Мен гитарада ойнағанды ұнатамын. | Мне нравится играть на гитаре. | I enjoy playing guitar. |
+| Project | content | Электрондық сауда жобасында ASP.NET және дерекқормен жұмыс істеймін. | В проекте электронной торговли я работаю с базой данных и использую ASP.NET. | I am working on an e-commerce project with a database and ASP.NET. |
+| Career goal | content | Мақсатым — аға бағдарламалық жасақтама әзірлеушісі болу. | Моя цель — стать старшим разработчиком программного обеспечения. | My goal is to become a senior software developer. |
+| Contact and privacy | content | Жеке байланыс деректерін жарияламауды таңдадым. Бұл сайт телефон нөмірін, мекенжайды немесе келушілер туралы деректерді жарияламайды. | Я решил не публиковать личные контактные данные. Сайт не публикует номер телефона, адрес или данные посетителей. | I have chosen not to publish personal contact details. This site does not publish a phone number, home address, or visitor data. |
+| Form validation | validation | N/A — сайтта форма жоқ. | N/A — на сайте нет формы. | N/A — the site has no form. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | ChatGPT assisted with the translations; Artem reviewed and approved the Kazakh and Russian text on 2026-12-09. Live switching was checked in the local Chromium preview. |
+| How the switch keeps the visitor on the same page | JavaScript updates existing text nodes in place; browser tests confirmed the `#projects` fragment stayed in place when switching kk, ru, and en. |
+| `lang` attribute per language | JavaScript sets `<html lang>` to `kk`, `ru`, or `en`; each state was observed in the browser. |
+| UTF-8 and Kazakh letters checked on the deployed site | The HTML declares UTF-8 and Kazakh/Cyrillic rendered correctly in the local browser preview. The site is not deployed yet, so the deployed-site character check is pending. |
 
 ---
 
@@ -279,12 +283,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-03–T-05 | PASS |
+| AC-02 | FR-02 | T-01, T-03–T-05 | PASS |
+| AC-03 | FR-03, FR-04 | T-02–T-05 | PASS |
+| AC-04 | FR-07 | T-03–T-05 | PASS |
+| AC-05 | FR-08, NFR-01 | T-06, T-07 | PASS |
+| AC-06 | FR-06 | T-09 | FAIL |
 
 ### 7.2 Executed tests
 
@@ -294,18 +298,19 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Click Education in the main navigation. | Education section is reached. | URL fragment became `#education`; section visible. | PASS | In-app Chromium, local server |
+| T-02 | navigation | Click Projects call to action. | Projects section is reached. | URL fragment became `#projects`; section visible. | PASS | In-app Chromium, local server |
+| T-03 | language switching | At `#projects`, select ҚАЗ. | Kazakh content, title, `lang=kk`, active state update; section stays selected. | Observed Kazakh title/content, `lang=kk`, `aria-pressed=true`, and `#projects` retained. | PASS | In-app Chromium, local server |
+| T-04 | language switching | At `#projects`, select РУС. | Russian content, title, `lang=ru`, active state update; section stays selected. | Observed Russian title/content, `lang=ru`, `aria-pressed=true`, and `#projects` retained. | PASS | In-app Chromium, local server |
+| T-05 | language switching | At `#projects`, select ENG. | English content, title, `lang=en`, active state update; section stays selected. | Observed English title/content, `lang=en`, `aria-pressed=true`, and `#projects` retained. | PASS | In-app Chromium, local server |
+| T-06 | responsive layout | Set viewport to 390×844 CSS px and inspect page width/nav. | No horizontal overflow; navigation and language controls visible. | Layout width 375 px after scrollbar; body width matched; controls visible. | PASS | In-app Chromium, local server |
+| T-07 | responsive layout | Set viewport to 320×800 CSS px and inspect page width/nav. | No horizontal overflow; navigation and language controls visible. | Layout width 305 px after scrollbar; body width matched; controls visible. | PASS | In-app Chromium, local server |
+| T-08 | links | Check each same-page link against an element ID. | Every fragment target exists. | Audited 9 fragment links; no broken targets. | PASS | In-app Chromium, local server |
+| T-09 | forms | Inspect for forms/inputs and read privacy statement. | No unrequested visitor-data collection; safe contact information is shown. | No forms or input controls; privacy text is present, but no public contact method exists. | FAIL | In-app Chromium, local server |
+| T-10 | accessibility | Inspect landmarks/headings/button names; Tab from page start. | One main, one H1, labelled controls, skip link and visible keyboard focus. | One header/nav/main/H1, five H2s, named buttons, no images, first Tab focused skip link with 3 px outline. | PASS | In-app Chromium, local server |
+| T-11 | browser compatibility | Load site, inspect CSS/JS behavior and console. | Page and core controls work without browser errors. | Rendered in Chromium-based in-app browser; CSS/JS loaded and no console warnings/errors. Other browser engines unavailable. | PASS | In-app Chromium, local server; limited to one engine |
+| T-12 | error handling | Navigate to a missing local route, then return to `/`. | Missing route gives a clear 404; home page can be reopened. | Server showed 404 error page; returning to `/` restored the portfolio. No custom 404 page exists. | PASS | In-app Chromium, local server |
+| T-13 | deployed-site | Open the released HTTPS URL and repeat a language check. | Public HTTPS site responds. | No site URL or deployment exists yet. | FAIL | Local project; not deployed |
 
 ### 7.3 Automated checks
 
@@ -313,10 +318,13 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Node.js `node --check` | Parse `site/app.js` for syntax errors. | PASS (exit code 0 after CP4 metadata and translation updates). |
+| ChatGPT browser controls | Navigation anchors, language switching, responsive widths, keyboard focus, missing-route recovery, and browser console. | 13 observed cases: 11 PASS, 2 FAIL (contact requirement omitted; not deployed); no console warnings/errors. |
 
 ```text
-(paste here)
+Command: `node --check site/app.js`  
+Output: no output; exit code 0.  
+Local browser run: 13 cases, 11 PASS and 2 FAIL; console errors/warnings: none.
 ```
 
 ### 7.4 Manual user test
@@ -325,18 +333,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| A classmate | Switched among Kazakh, Russian, and English; checked Education and Projects; viewed the page at about 320 px wide. | All tested behavior worked; no issues were reported. | No changes were needed. |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | FAIL — not deployed | No public URL or certificate yet; test T-13. |
+| Input validation | N/A | No form or user-supplied input is collected. |
+| Secret handling | PASS | Static source reviewed; no credentials, keys, or tokens found. |
+| Authentication (`none`, or the threat model) | none | The public portfolio has no private areas and collects no user data. |
+| Graceful failure | PASS (limited) | A nonexistent route returns a visible 404 and the home page reloads; sessionStorage access is guarded with `try/catch`. No form or image failure path exists. |
+| Backup of source files | PASS | The student confirmed the source checkpoint commits and pushes; Git verification is the student's responsibility. |
 
 ---
 
@@ -348,10 +356,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The complete README and report requirements were supplied in this chat; review request points to report.md §2. |
+| Repository map | Named the top-level README/report/tests/site/design structure and inspected the source files directly. |
+| Constraints | Static hosting, no credentials/private data, three languages, no invented biography, no Git actions by assistant, and user's choice to omit contact details. |
+| Relevant files | `site/index.html`, `site/styles.css`, `site/app.js`, `site/README.md`, `site/AGENTS.md`, `report.md`, and `design/`. |
 
 ### 8.2 The agentic review
 
@@ -359,7 +367,7 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Review the current project for CP4 Task 7 exactly as required by README.md: review site/ against report.md §2 requirements, privacy/security, accessibility, maintainability. Inspect relevant files read-only; do not edit files or run Git commands. Return prioritized concrete findings with file/line evidence, explain risk, and suggest minimal fixes. Include any recommendation that should be rejected or corrected if an easy feature adds unnecessary complexity. Be factual; note limits of static review.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -368,11 +376,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Keep the skip link and visible keyboard focus styling; add and retain keyboard verification. | accepted | These are low-cost accessibility supports and let keyboard visitors jump past navigation. | `site/index.html` skip link; `site/styles.css` focus-visible rule; T-10. |
+| 2 | Keep translations centralized and update the document language with the selected language. | accepted | Shared structure prevents drift between separate pages; changing `lang` supports assistive technology. | `site/app.js` `translations` and `setLanguage`; T-03–T-05. |
+| 3 | Keep session storage guarded and avoid a backend or nonfunctional contact form. | accepted | Storage failure does not stop page rendering, and no backend avoids collecting visitor data. | `site/app.js` try/catch; T-09; no package/backend files. |
+| 4 | Align fallback page metadata and README wording with the supplied bio and the contact omission. | corrected | Applied the title/description to the static HTML and updated the scope note. | `site/index.html` head; `site/README.md` scope; retested after edits. |
+| 5 | If the student later opts in, a `mailto:` link to a dedicated professional address is the smallest contact option. | rejected | The student explicitly chose to omit public contact details and supplied no address; exposing one would violate that choice. Keep FR-06/AC-06 as known fails unless the student later opts in. | Student's explicit “omit” answer; `ai-evidence.md` Exchange 7; §3.4 and T-09. |
 
 ---
 
