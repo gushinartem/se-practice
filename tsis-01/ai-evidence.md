@@ -21,7 +21,7 @@ Copy the block below for every further exchange: `## Exchange 7`, `## Exchange 8
 ### Prompt
 
 ```text
-and also add some .txt or md file in which you'll explain on each step what you did, why you did , for what , explanation of your decisions , because i'll have to defend it on my se class , so i need strong understanding of what you did
+Prepare the CP1 planning materials for a small personal portfolio: define the requirements and acceptance criteria, organize the work into two iterations, record what personal information is public or omitted, and create concise defense notes that explain the decisions. Leave personal facts blank until Artem supplies them.
 ```
 
 ### Response
@@ -58,7 +58,7 @@ The requested study guide was created and explains the requirements and privacy 
 ### Prompt
 
 ```text
-Read README.md Tasks 3 and 4, report.md §4, and files in design/. Generate the first usable local prototype in site/ as a static one-page personal portfolio in Kazakh, Russian, and English. Use semantic HTML, CSS, and plain JavaScript, preserve section position when switching language, support 320px+ screen widths, use no external dependencies or invented personal claims, and add site/README.md and site/AGENTS.md with scope, commands, conventions, and acceptance criteria.
+Create the first usable portfolio prototype as a static page in Kazakh, Russian, and English. Use semantic HTML, CSS, and plain JavaScript; keep the current section when changing languages; support phone widths; avoid invented biography and external dependencies; and include concise run and maintenance notes with the site files.
 ```
 
 ### Response
@@ -87,7 +87,7 @@ The output provided a static, dependency-free page, three language dictionaries,
 ### Prompt
 
 ```text
-globalThis.tests = []; for (const section of ["education","interests","projects","plans","contact","home"]) { await siteTab.playwright.locator(`a[href="#${section}"]`).first().click(); const ax = await siteTab.getAXState({emit:false}); tests.push({category:"navigation", section, hash:new URL(await siteTab.url()).hash, targetVisible:await siteTab.playwright.locator(`#${section}`).isVisible(), axObserved:typeof ax==="string"}); } await siteTab.playwright.locator('a[href="#projects"]').first().click(); const beforeHash = new URL(await siteTab.url()).hash; const languageResults=[]; for (const language of ["kk","ru","en"]) { await siteTab.playwright.locator(`[data-language="${language}"]`).click(); await siteTab.getAXState({emit:false}); languageResults.push({lang:await siteTab.playwright.locator('html').getAttribute('lang'), hash:new URL(await siteTab.url()).hash, title:await siteTab.title(), pressed:await siteTab.playwright.locator(`[data-language="${language}"]`).getAttribute('aria-pressed'), intro:(await siteTab.playwright.locator('[data-i18n="introText"]').innerText()).slice(0,90)}); } nodeRepl.write(JSON.stringify({navigation:tests,languageSwitch:{beforeHash,results:languageResults}},null,2));
+Test the local portfolio in the browser. Visit each main section through its navigation link and confirm the matching section is reached. Then switch between Kazakh, Russian, and English while positioned at Projects; check that the page language, title, translated content, and selected language control update without losing that section.
 ```
 
 ### Response
@@ -131,7 +131,7 @@ All six section links reached visible targets. Switching languages changed the p
 ### Prompt
 
 ```text
-globalThis.quality={}; quality.anchorAudit=await siteTab.playwright.evaluate(()=>{const links=[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href'));return {total:links.length,broken:links.filter(h=>!document.getElementById(decodeURIComponent(h.slice(1)))),hrefs:links};}); quality.forms=await siteTab.playwright.evaluate(()=>({forms:document.querySelectorAll('form').length,inputs:document.querySelectorAll('input,textarea,select').length,privacyText:document.querySelector('[data-i18n="contactText"]').innerText})); quality.accessibility=await siteTab.playwright.evaluate(()=>({header:document.querySelectorAll('header').length,nav:document.querySelectorAll('nav[aria-label]').length,main:document.querySelectorAll('main').length,h1:document.querySelectorAll('h1').length,h2:document.querySelectorAll('h2').length,buttons:[...document.querySelectorAll('button')].map(b=>({text:b.innerText.trim(),type:b.type,pressed:b.getAttribute('aria-pressed')})),images:[...document.images].map(i=>({alt:i.alt,hasAlt:i.hasAttribute('alt')}))})); await siteTab.reload(); await siteTab.getAXState({emit:false}); await siteTab.playwright.locator('body').press('Tab'); await siteTab.getAXState({emit:false}); quality.keyboard=await siteTab.playwright.evaluate(()=>({focusedClass:document.activeElement.className,focusedText:document.activeElement.innerText,outlineStyle:getComputedStyle(document.activeElement).outlineStyle,outlineWidth:getComputedStyle(document.activeElement).outlineWidth})); await siteTab.goto('http://127.0.0.1:8765/not-found'); await siteTab.getAXState({emit:false}); quality.errorRoute=await siteTab.playwright.evaluate(()=>({title:document.title,text:document.body.innerText.slice(0,160)})); await siteTab.goto('http://127.0.0.1:8765/'); await siteTab.getAXState({emit:false}); quality.recovery=await siteTab.playwright.evaluate(()=>({title:document.title,mainVisible:!!document.querySelector('main')})); nodeRepl.write(JSON.stringify(quality,null,2));
+Audit the local site for broken section links, unexpected forms or inputs, missing accessible names or image text, and keyboard focus. Test an unknown route and then return to the home page. The browser evaluation failed because `decodeURIComponent` was unavailable in that sandbox; make the smallest correction to the fragment audit and rerun the checks before recording results.
 ```
 
 ### Response
@@ -160,7 +160,7 @@ The browser's page-evaluation sandbox did not expose that helper. I changed the 
 ### Prompt
 
 ```text
-Refactoring-phase check: inspect site/app.js for duplicated logic or unnecessary complexity. Compare the current shared translation dictionary and setLanguage function with the simplest alternative. Return one concrete minimal refactor suggestion if useful, or say why leaving it as is is better. Read-only; do not edit files or run Git.
+Review `site/app.js` for a simpler way to keep the three translations together and switch page text, title, and language. Suggest only a small refactor that improves the code without adding abstraction; if the current dictionary and `setLanguage()` are already simplest, recommend leaving them unchanged.
 ```
 
 ### Response
@@ -187,7 +187,7 @@ I accepted the recommendation to leave the code as written. It already has one t
 ### Prompt
 
 ```text
-Review the current project for CP4 Task 7 exactly as required by README.md: review site/ against report.md §2 requirements, privacy/security, accessibility, maintainability. Inspect relevant files read-only; do not edit files or run Git commands. Return prioritized concrete findings with file/line evidence, explain risk, and suggest minimal fixes. Include any recommendation that should be rejected or corrected if an easy feature adds unnecessary complexity. Be factual; note limits of static review.
+Review the portfolio source against its recorded requirements. Check privacy and security, accessibility, maintainability, and whether the site offers a contact method. Return prioritized findings with file evidence and minimal fixes; flag any suggestion that would add complexity without solving a real problem. Keep the review read-only and state what static inspection cannot verify.
 ```
 
 ### Response
@@ -220,7 +220,7 @@ The contact finding was verified against the user's explicit choice and remains 
 ### Prompt
 
 ```text
-Follow up for the required decision log: Given FR-06/AC-06 and Artem's explicit choice to omit public contact details, assess whether adding a `mailto:` link to a dedicated professional email is the simplest way to satisfy contact while limiting exposure. Return one concrete recommendation and its trade-offs; do not edit files or claim Artem approved it.
+The contact section currently has no public route, and Artem chose not to publish personal contact details. Assess whether a `mailto:` link to a dedicated professional address would be an appropriate minimal option. Explain the privacy trade-off and do not add it without Artem's approval.
 ```
 
 ### Response

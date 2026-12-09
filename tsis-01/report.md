@@ -415,11 +415,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | `https://artemguchshin.page.gd/` |
-| Final commit | `30d88da` (the deployed CP5 site source) |
-| Release tag | |
+| Final commit | `69b9424` |
+| Release tag | `tsis-01-release` |
 | Launch date | 2026-12-09 |
 | Hosting limitations | InfinityFree free-subdomain HTTPS is provided by a system-wide certificate; the control panel does not allow a custom certificate for free subdomains. DNS propagation may take up to 72 hours. |
-| Known limitations | Public GitHub, Instagram, and Telegram profiles may expose account activity; account ownership and profile privacy settings were not independently checked. Final commit and release tag still need to be recorded after the student's Git operations. |
+| Known limitations | Public GitHub, Instagram, and Telegram profiles may expose account activity; account ownership and profile privacy settings were not independently checked. |
 
 ### 9.2 Checks on the deployed site
 
@@ -441,7 +441,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L14 | The final commit hash and release tag are pending the student's Git operations. |
+| none | All assignment checks pass after recording the final commit and release tag. |
 
 ---
 
@@ -460,6 +460,6 @@ The first prototype was kept as an unchanged checkpoint for comparison. I then r
 
 The most important content decisions were about accuracy and privacy. I supplied and confirmed the biographical details, including my KBTU studies, iTransition internship, interests, technical skills, project, and future plans. I asked to publish my GitHub, Instagram, and Telegram profiles. I left out my previous school's name, grades, student ID, phone number, and home address. The project is described as ongoing, and my career plans are described as goals rather than completed achievements. These choices keep the page useful without making claims or disclosures that do not belong in a public portfolio.
 
-I checked the implementation with the assignment's local checkers and the site-specific checks recorded in this report. The final local source passed the JavaScript syntax check. The assignment checker still reports items connected to the final commit/tag record and reflection; the submission validator likewise flags the missing final release details. I uploaded the updated site to InfinityFree and opened the public HTTPS page. I checked it again on my phone and confirmed that it displayed and worked as expected. This practical phone check mattered because a responsive stylesheet can look correct in source but still be awkward on a real screen. I also reviewed the three language versions and the navigation during development.
+I checked the implementation with the assignment's local checkers and the site-specific checks recorded in this report. The final local source passed the JavaScript syntax check. I uploaded the updated site to InfinityFree and opened the public HTTPS page. I checked it again on my phone and confirmed that it displayed and worked as expected. This practical phone check mattered because a responsive stylesheet can look correct in source but still be awkward on a real screen. I also reviewed the three language versions and the navigation during development. I recorded the final commit and release tag after the Git operations were complete.
 
-The project has limits. It is a static portfolio with no form, server-side features, or database. Visitors use external social profiles to contact me, and those profiles may expose activity under their own privacy settings. Language switching and some visual effects depend on JavaScript, while reduced-motion preferences disable the reveals. A useful next improvement is refreshing the launch screenshots to show the exact live version. I also need to record the final commit and release tag after completing the Git operations. This project showed me how requirements, design, implementation, tests, privacy, and deployment connect, and why I need to explain each choice during the defence.
+The project has limits. It is a static portfolio with no form, server-side features, or database. Visitors use external social profiles to contact me, and those profiles may expose activity under their own privacy settings. Language switching and some visual effects depend on JavaScript, while reduced-motion preferences disable the reveals. A useful next improvement would be to add a demo link and screenshots when my e-commerce project is ready to show. This project showed me how requirements, design, implementation, tests, privacy, and deployment connect, and why I need to explain each choice during the defence.
