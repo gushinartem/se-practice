@@ -15,6 +15,7 @@ Maintain a lightweight static personal portfolio in Kazakh, Russian, and English
 - Use semantic HTML, responsive CSS, and plain JavaScript.
 - Keep all three translations in sync in `app.js` and use UTF-8.
 - Preserve visible keyboard focus, meaningful labels, and reduced-motion support.
+- Keep the student-provided portrait's translated alternative text and retain reduced-motion behavior for scroll effects.
 - Do not add credentials, private personal data, unnecessary dependencies, or unlicensed assets.
 
 ## Acceptance criteria

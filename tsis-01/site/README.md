@@ -2,7 +2,7 @@
 
 ## Scope
 
-A small static personal portfolio with Kazakh, Russian, and English text, section navigation, responsive layout, and a privacy note. The biography is based on facts supplied by Artem and must remain student-verified. The previous-school name and public contact details are intentionally omitted at his request. The site has no login, backend, or visitor-data collection.
+A small static personal portfolio with Kazakh, Russian, and English text, section navigation, a vertically scrolling responsive layout, and a privacy note. The biography is based on facts supplied and confirmed by Artem. The previous-school name, grades, phone number, and home address are omitted. The Contact section links to the public profiles `github.com/gushinartem`, `instagram.com/konyuktor`, and `t.me/konyukor`. The student's supplied portrait is stored at `assets/portrait.png`. The site has no login, backend, or visitor-data collection.
 
 ## Run
 
@@ -10,7 +10,7 @@ Open `index.html` in a browser, or serve this folder with any local static HTTP 
 
 ## Conventions
 
-- Keep markup semantic and controls keyboard-operable.
+- Keep markup semantic, images meaningfully described in alt text, and controls keyboard-operable.
 - Put presentation in `styles.css` and translated interface text in the `translations` object in `app.js`.
 - Keep the three language entries structurally equivalent; update `document.documentElement.lang` when the language changes.
 - Do not publish unverified personal claims, private identifiers, home address, phone number, grades, credentials, or documents.

@@ -1,12 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-labelledby="title desc">
   <title id="title">Desktop portfolio wireframe</title>
-  <desc id="desc">Low-fidelity desktop layout with header, language controls, introduction, content sections, and footer.</desc>
-  <rect width="1200" height="820" fill="#f5f5f5"/><text x="32" y="38" font-family="Arial" font-size="22" fill="#222">Desktop wireframe · 1200 px</text>
-  <rect x="40" y="60" width="1120" height="68" rx="8" fill="#ddd" stroke="#555"/><text x="60" y="101" font-family="Arial" font-size="20">Name / portfolio</text><text x="350" y="101" font-family="Arial" font-size="16">About · Education · Projects · Contact</text><text x="980" y="101" font-family="Arial" font-size="16">KK | RU | EN</text>
-  <rect x="40" y="148" width="1120" height="210" rx="8" fill="#e7e7e7" stroke="#555"/><rect x="72" y="182" width="700" height="140" rx="6" fill="#fff" stroke="#888"/><text x="92" y="218" font-family="Arial" font-size="20">Introduction / short verified bio</text><text x="92" y="255" font-family="Arial" font-size="16">Study focus · interests · contact action</text><rect x="830" y="180" width="250" height="145" rx="6" fill="#fff" stroke="#888"/><text x="860" y="258" font-family="Arial" font-size="16">Optional portrait or initials</text>
-  <rect x="40" y="380" width="535" height="130" rx="8" fill="#e7e7e7" stroke="#555"/><text x="64" y="420" font-family="Arial" font-size="18">Education and major</text><text x="64" y="455" font-family="Arial" font-size="15">Verified study details</text>
-  <rect x="605" y="380" width="555" height="130" rx="8" fill="#e7e7e7" stroke="#555"/><text x="629" y="420" font-family="Arial" font-size="18">Interests and activities</text><text x="629" y="455" font-family="Arial" font-size="15">Hobbies and extracurriculars</text>
-  <rect x="40" y="530" width="535" height="150" rx="8" fill="#e7e7e7" stroke="#555"/><text x="64" y="570" font-family="Arial" font-size="18">Projects and skills</text><text x="64" y="605" font-family="Arial" font-size="15">Short, truthful portfolio cards</text>
-  <rect x="605" y="530" width="555" height="150" rx="8" fill="#e7e7e7" stroke="#555"/><text x="629" y="570" font-family="Arial" font-size="18">Future plans · Contact · Privacy</text><text x="629" y="605" font-family="Arial" font-size="15">Safe public contact route and privacy note</text>
-  <rect x="40" y="700" width="1120" height="70" rx="8" fill="#ddd" stroke="#555"/><text x="64" y="742" font-family="Arial" font-size="16">Footer · language-aware metadata · privacy note</text>
+  <desc id="desc">Long desktop page with a sticky section menu, an introduction beside the student's portrait, and five full-width sections stacked for top-to-bottom scrolling.</desc>
+  <rect width="1000" height="1250" fill="#f5f5f5"/>
+  <text x="36" y="38" font-family="Arial" font-size="22" fill="#222">Desktop wireframe · 1000 px</text>
+  <rect x="36" y="56" width="928" height="74" rx="6" fill="#ddd" stroke="#555"/>
+  <text x="56" y="101" font-family="Arial" font-size="18">Name</text>
+  <text x="210" y="101" font-family="Arial" font-size="15">Education · Interests · Projects · Plans · Contact</text>
+  <text x="830" y="101" font-family="Arial" font-size="14">KK · RU · EN</text>
+  <rect x="36" y="150" width="928" height="210" rx="12" fill="#e7e7e7" stroke="#555"/>
+  <text x="68" y="198" font-family="Arial" font-size="17">My portfolio · KBTU Computer Science · .NET internship</text>
+  <text x="68" y="234" font-family="Arial" font-size="15">Development focus · personal project · interests</text>
+  <rect x="68" y="278" width="160" height="44" rx="5" fill="#fff" stroke="#888"/>
+  <text x="88" y="306" font-family="Arial" font-size="14">View projects → #projects</text>
+  <rect x="755" y="165" width="170" height="180" rx="12" fill="#d3d0ce" stroke="#a6533f"/>
+  <text x="775" y="260" font-family="Arial" font-size="14">Student portrait</text>
+  <g font-family="Arial" fill="#222">
+    <path d="M36 384 H964 M36 540 H964 M36 696 H964 M36 852 H964 M36 1008 H964" stroke="#888"/>
+    <text x="52" y="422" font-size="15" fill="#a6533f">01</text><text x="112" y="422" font-size="21">Education</text><text x="112" y="458" font-size="15">11 years of school · programming · mathematics</text>
+    <text x="52" y="578" font-size="15" fill="#a6533f">02</text><text x="112" y="578" font-size="21">Interests and activities</text><text x="112" y="614" font-size="15">Guitar · Rubik's Cube · gym</text>
+    <text x="52" y="734" font-size="15" fill="#a6533f">03</text><text x="112" y="734" font-size="21">Projects and skills</text><text x="112" y="770" font-size="15">C# · ASP.NET · Razor Pages · Web API · PostgreSQL · MySQL</text><text x="112" y="799" font-size="14" fill="#596875">iTransition internship · computer-components e-commerce app</text>
+    <text x="52" y="890" font-size="15" fill="#a6533f">04</text><text x="112" y="890" font-size="21">Future plans</text><text x="112" y="926" font-size="15">.NET backend · challenging work · international experience</text>
+    <text x="52" y="1046" font-size="15" fill="#a6533f">05</text><text x="112" y="1046" font-size="21">Contact and privacy</text><text x="112" y="1082" font-size="15">GitHub · Instagram · Telegram · no phone/home address</text>
+  </g>
+  <rect x="36" y="1170" width="928" height="54" rx="5" fill="#ddd" stroke="#555"/>
+  <text x="56" y="1204" font-family="Arial" font-size="14">Footer · language list · back to top</text>
 </svg>
