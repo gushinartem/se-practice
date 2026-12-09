@@ -106,8 +106,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-08 | `b2acb3b` | None | Established baseline, requirements, stories, acceptance criteria, two-iteration backlog, and content/privacy inventory. |
 | CP2 Design | 2026-12-08 | `dea4a5b` | None | Added sitemap, desktop/mobile wireframes, editable sequence and component diagrams, architecture, and design trade-offs. |
 | CP3 Prototype | 2026-12-08 | First output: `153cd10`; CP3 refinement: `110e13f` | None | Committed the first output unchanged, then removed unsupported generic claims and added the student's supplied name, major, interest, project description, and career goal. |
-| CP4 Quality | 2026-12-08 | Commit hash not supplied | None | Added the three-language inventory, six-criterion traceability, 13 local tests, security review, and agentic code review; recorded the omitted contact route as a limitation. |
-| CP5 Launch | 2026-12-09 | Pending CP5 commit | Add public social links and revise the profile after Artem supplied updated facts. | Added the KBTU/iTransition introduction, education, interests, .NET skills and internship, Razor Pages project, future plans, and GitHub/Instagram/Telegram contact links. Added Artem's portrait, a muted terracotta palette, responsive layout, scroll reveal, and active section navigation. The revised local build still needs upload and public verification. |
+| CP4 Quality | 2026-12-08 | `8511af8` | None | Added the three-language inventory, six-criterion traceability, 13 local tests, security review, and agentic code review; recorded the omitted contact route as a limitation. |
+| CP5 Launch | 2026-12-09 | `30d88da` | Add public social links and revise the profile after Artem supplied updated facts. | Added the KBTU/iTransition introduction, education, interests, .NET skills and internship, Razor Pages project, future plans, and GitHub/Instagram/Telegram contact links. Added Artem's portrait, a muted terracotta palette, responsive layout, scroll reveal, and active section navigation. Artem uploaded the updated site and confirmed it works on his phone. Current-version desktop, mobile, and three-language screenshots are in `evidence/`. |
 
 ---
 
@@ -415,25 +415,25 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | `https://artemguchshin.page.gd/` |
-| Final commit | |
+| Final commit | `30d88da` (the deployed CP5 site source) |
 | Release tag | |
 | Launch date | 2026-12-09 |
 | Hosting limitations | InfinityFree free-subdomain HTTPS is provided by a system-wide certificate; the control panel does not allow a custom certificate for free subdomains. DNS propagation may take up to 72 hours. |
-| Known limitations | Public GitHub, Instagram, and Telegram profiles may expose account activity; the two new profile destinations still need verification. The current local visual redesign, portrait, and contact links still need uploading, public retesting, translation review, and refreshed launch screenshots. Final commit and release tag are pending the student's Git operations. |
+| Known limitations | Public GitHub, Instagram, and Telegram profiles may expose account activity; account ownership and profile privacy settings were not independently checked. Final commit and release tag still need to be recorded after the student's Git operations. |
 
 ### 9.2 Checks on the deployed site
 
-The PASS observations below are for the earlier deployed build, before the revised profile text, social links, portrait, and visual redesign. Re-run them against the current local release after upload; current-release visual and responsive results are still pending.
+The current release is deployed at the public HTTPS URL. The desktop, phone-width, and three-language evidence files show the updated profile, portrait, and design. Artem confirmed that the deployed site works on his phone.
 
 **Result:** `PASS` or `FAIL`, on the public URL.
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | PASS | Deployed Kazakh, Russian, and English content and translated navigation were observed at the public URL; title and page text change with the selected language. Evidence: `evidence/lang-kk.png`, `evidence/lang-ru.png`, and `evidence/lang-en.png`. |
-| Every navigation | PASS | Deployed navigation links target `#education`, `#interests`, `#projects`, `#plans`, and `#contact`; section destinations exist on the page. |
-| Every asset | PASS | In the earlier deployed build, CSS and JavaScript loaded and there were no images or external fonts. The updated local release also contains `assets/portrait.png`, which must be checked on the public site after upload. |
+| Every language | PASS | The current-version screenshots show Kazakh, Russian, and English content and translated navigation. Artem confirmed the deployed release after upload. Evidence: `evidence/lang-kk.png`, `evidence/lang-ru.png`, and `evidence/lang-en.png`. |
+| Every navigation | PASS | Navigation targets the matching education, interests, projects, plans, and contact sections. Artem confirmed the deployed site worked on his phone. |
+| Every asset | PASS | Current-version desktop and mobile screenshots show the portrait; the updated page and styling are visible in the deployed screenshots. |
 | Every form | PASS | No forms are present; there is no form flow to test. |
-| Mobile | PASS | The earlier deployed page stacked vertically at phone width. Recheck the current portrait layout after upload; `evidence/launch-mobile.png` is from the earlier build. |
+| Mobile | PASS | Artem opened the updated public site on his phone and confirmed it displayed and worked correctly. Evidence: `evidence/launch-mobile.png`. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -441,9 +441,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L4 | CP4's commit hash was not supplied, and the CP5 commit does not exist until the student commits it. |
 | L14 | The final commit hash and release tag are pending the student's Git operations. |
-| L15 | The student must write the 400–600 word reflection in their own words. |
 
 ---
 
