@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artem Guchshin — ҚБТУ Computer Science студенті және iTransition компаниясындағы .NET тағылымгері.">
+  <title>Artem Guchshin — Жеке портфолио</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <a class="brand" href="#home" data-i18n="brand">Artem Guchshin</a>
+    <nav aria-label="Негізгі навигация" data-i18n-aria="navLabel">
+      <ul class="nav-list">
+        <li><a href="#education" data-i18n="navEducation">Білім</a></li>
+        <li><a href="#interests" data-i18n="navInterests">Қызығушылықтар</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Жобалар</a></li>
+        <li><a href="#plans" data-i18n="navPlans">Жоспарлар</a></li>
+        <li><a href="#contact" data-i18n="navContact">Байланыс</a></li>
+      </ul>
+    </nav>
+    <div class="language-picker" role="group" aria-label="Тілді таңдау" data-i18n-aria="languageLabel">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+      <button type="button" data-language="en" aria-pressed="false">ENG</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="intro-title">
+      <div class="hero-copy-block">
+        <p class="eyebrow" data-i18n="eyebrow">Жеке портфолио</p>
+        <h1 id="intro-title" data-i18n="introTitle">Менің портфолиом</h1>
+        <p class="hero-copy" data-i18n="introText">Мен ҚБТУ-да Computer Science мамандығында оқимын және iTransition компаниясында .NET әзірлеушісі болып тағылымдамадан өтемін. Бағдарламалық жасақтама әзірлеуге қызығамын, техникалық дағдыларымды дамытып, бағдарламалық жасақтама инженері ретінде өсуге ұмтыламын.</p>
+        <a class="button-link" href="#projects" data-i18n="projectsLink">Жобаларды көру</a>
+      </div>
+      <figure class="hero-portrait">
+        <img src="assets/portrait.png" alt="Көзілдірік таққан Артемнің ақ-қара портреті." data-i18n-alt="portraitAlt" width="960" height="960" fetchpriority="high">
+        <figcaption data-i18n="portraitCaption">Artem Guchshin · ҚБТУ, Computer Science</figcaption>
+      </figure>
+    </section>
+    <section class="content-section" id="education" aria-labelledby="education-title">
+      <p class="section-number">01</p>
+      <div>
+        <h2 id="education-title" data-i18n="educationTitle">Білім</h2>
+        <p data-i18n="educationText">Мен орта мектептегі 11 жылдық білімімді аяқтадым. Мектеп кезінде бағдарламалауға қызығушылығым артып, математикаға бейімділігім Computer Science мамандығын оқуға берік негіз қалады.</p>
+      </div>
+    </section>
+    <section class="content-section" id="interests" aria-labelledby="interests-title">
+      <p class="section-number">02</p>
+      <div>
+        <h2 id="interests-title" data-i18n="interestsTitle">Қызығушылықтар мен қызмет</h2>
+        <p data-i18n="interestsText">Маған дәлдікті, үйлесімділікті және ұсақ-түйекке мұқият болуды қажет ететін істер ұнайды. Гитарада үш жылдан астам уақыт ойнап жүрмін, Рубик текшесін шеше аламын және спортзалға тұрақты барып, белсенді өмір салтын ұстанамын.</p>
+      </div>
+    </section>
+    <section class="content-section" id="projects" aria-labelledby="projects-title">
+      <p class="section-number">03</p>
+      <div>
+        <h2 id="projects-title" data-i18n="projectTitle">Жобалар мен дағдылар</h2>
+        <div class="project-topics">
+          <article class="project-topic"><h3 data-i18n="skillsHeading">Техникалық дағдылар</h3><p data-i18n="skillsText">C# және ASP.NET бойынша берік білімім бар, Razor Pages пен Web API арқылы веб-қосымшалар жасау тәжірибем бар. PostgreSQL және MySQL реляциялық дерекқорларымен жұмыс істеймін.</p></article>
+          <article class="project-topic"><h3 data-i18n="experienceHeading">Кәсіби тәжірибе</h3><p data-i18n="experienceText">Қазір iTransition компаниясында .NET Developer Intern болып жұмыс істеймін. Кәсіби бағдарламалық жасақтама әзірлеу ортасында тәжірибе жинап, дағдыларымды дамытып жүрмін.</p></article>
+          <article class="project-topic"><h3 data-i18n="personalProjectHeading">Жеке жоба</h3><p data-i18n="personalProjectText">Компьютер бөлшектерін сатуға арналған ASP.NET Razor Pages негізіндегі электрондық сауда веб-қосымшасын әзірлеп жатырмын. Бұл жоба серверлік әзірлеу, дерекқорды басқару және веб-қосымша архитектурасы бойынша білімімді қолдануға мүмкіндік береді.</p></article>
+          <article class="project-topic"><h3 data-i18n="focusHeading">Қазіргі назарым</h3><p data-i18n="focusText">.NET дағдыларымды үнемі жетілдіруге, сапалы код жазуға және бағдарламалық жасақтама инженері ретінде өсуге көңіл бөлемін.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="plans" aria-labelledby="plans-title">
+      <p class="section-number">04</p>
+      <div>
+        <h2 id="plans-title" data-i18n="plansTitle">Болашақ жоспарлар</h2>
+        <p data-i18n="plansText">Негізгі мақсатым — .NET Backend Developer ретінде дамуды жалғастырып, серверлік технологиялар бойынша білімімді тереңдетіп, білікті әрі тәжірибелі бағдарламалық жасақтама инженері болу. Күрделі жобаларда жұмыс істеп, халықаралық тәжірибе жинап, болашақта шетелге көшіп, жаңа ортада мансап пен өмір құруды көздеймін.</p>
+        <p class="section-detail" data-i18n="plansDetail">Үйренуге, дамуға және жаңа міндеттерге әрдайым дайынмын.</p>
+      </div>
+    </section>
+    <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+      <p class="section-number">05</p>
+      <div>
+        <p class="eyebrow" data-i18n="contactEyebrow">Кері байланыс</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Байланыс және құпиялылық</h2>
+        <p data-i18n="contactText">Мені мына жерден таба аласыз:</p>
+        <ul class="social-links">
+          <li><a href="https://github.com/gushinartem" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.2-.2-4.5-1.1-4.5-4.8 0-1.1.4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.5 1 2.6 0 3.7-2.3 4.6-4.5 4.8.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg><span data-i18n="githubLabel">GitHub · gushinartem</span></a></li>
+          <li><a href="https://www.instagram.com/konyuktor/" target="_blank" rel="noopener noreferrer"><svg class="icon-instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-dot" cx="17.5" cy="6.8" r=".8"/></svg><span data-i18n="instagramLabel">Instagram · konyuktor</span></a></li>
+          <li><a href="https://t.me/konyukor" target="_blank" rel="noopener noreferrer"><svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 4-3.2 16-6.1-5.1-3.2 3.1.6-5.5L19 6.1 7.3 11.3l-4.7-1.5L21 4Z"/><path class="telegram-fold" d="m9.1 12.5 8.7-6.4-6.1 8.8"/></svg><span data-i18n="telegramLabel">Telegram · konyukor</span></a></li>
+        </ul>
+        <p class="section-detail" data-i18n="contactPrivacy">This site does not collect visitor data.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span data-i18n="footer">Жеке портфолио · Қазақша · Русский · English</span><a href="#home" data-i18n="top">Жоғарыға</a></footer>
+</body>
+</html>

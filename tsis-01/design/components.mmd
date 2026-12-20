@@ -1,0 +1,43 @@
+flowchart TD
+    Visitor[Visitor]
+    subgraph Site[Static personal portfolio]
+      Header[Header and language control]
+      Nav[Section navigation]
+      Intro[Introduction]
+      Education[Education]
+      Interests[Interests and activities]
+      Projects[Projects and skills]
+      Plans[Future plans]
+      Contact[Contact and privacy]
+      Footer[Footer]
+      Content[Three-language content dictionary]
+      Style[Responsive CSS]
+      Script[Language switch script]
+      Header --> Nav
+      Header --> Script
+      Script --> Content
+      Nav --> Intro
+      Nav --> Education
+      Nav --> Interests
+      Nav --> Projects
+      Nav --> Plans
+      Nav --> Contact
+      Intro --> Content
+      Education --> Content
+      Interests --> Content
+      Projects --> Content
+      Plans --> Content
+      Contact --> Content
+      Footer --> Content
+      Style -. styles .-> Header
+      Style -. styles .-> Nav
+      Style -. styles .-> Intro
+      Style -. styles .-> Education
+      Style -. styles .-> Interests
+      Style -. styles .-> Projects
+      Style -. styles .-> Plans
+      Style -. styles .-> Contact
+      Style -. styles .-> Footer
+    end
+    Visitor --> Header
+    Visitor --> Nav
