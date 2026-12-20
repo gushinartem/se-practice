@@ -1,0 +1,10 @@
+{
+  "name": "smart-campus-availability",
+  "private": true,
+  "scripts": {
+    "test": "node --test availability.test.js",
+    "lint": "node --check validation.js && node --check availability.js && node --check ui.js",
+    "build": "node build.cjs",
+    "start": "python -m http.server 8000"
+  }
+}
