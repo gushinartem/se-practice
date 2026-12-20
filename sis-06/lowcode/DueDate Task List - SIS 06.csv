@@ -1,0 +1,18 @@
+Task title,Due date,Result
+Read chapter,2026-12-06,Added: Read chapter - due 2026-12-06
+   ,2026-12-06,ERROR: title must be 1-100 characters
+Submit lab,2026-12-05,ERROR: due date cannot be in the past
+Impossible date,2026-02-30,ERROR: enter a real date
+No due date,,ERROR: enter a due date
+x,2026-12-06,Added: x - due 2026-12-06
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy,2026-12-06,Added: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy - due 2026-12-06
+,2026-12-06,ERROR: title must be 1-100 characters
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz,2026-12-06,ERROR: title must be 1-100 characters
+Today boundary,2026-12-06,Added: Today boundary - due 2026-12-06
+Tomorrow boundary,2026-12-07,Added: Tomorrow boundary - due 2026-12-07
+Yesterday boundary,2026-12-05,ERROR: due date cannot be in the past
+,2026-12-06,ERROR: title must be 1-100 characters
+Impossible date,2026-02-30,ERROR: enter a real date
+Repeat same,2026-12-06,Added: Repeat same - due 2026-12-06
+Repeat same,2026-12-06,Added: Repeat same - due 2026-12-06
+No date,,ERROR: enter a due date
