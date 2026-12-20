@@ -1,0 +1,67 @@
+# week-12/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "12"
+
+student:
+  name: Artem Guchshin
+  student_id: 24B031011
+  github: gushinartem
+
+assistant:
+  tool: Codex
+  model: GPT-6 (version not displayed)
+
+project:
+  starting_point: new
+  baseline_commit: 5f3cdb7
+  language: js
+  lowcode_builder: Appsmith
+  lowcode_plan: Free Cloud
+
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 3
+
+decision:
+  recommended: code-based
+
+checker:
+  # Numbers from YOUR last run of: python tests/check_comparison.py
+  # They must add up to the number of checks it runs (18).
+  # Report them as they came out.
+  # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
+  pass: 17
+  fail: 1
+  error: 0
+  commit: c153f7a
+                       # (normally the commit just before you commit this file — that is fine)
+  known_fails: [L7]
+
+review_findings:
+  # Three or more facts the comparison taught you. One line each, and each one names what it is
+  # about: a test case (T1-T8), a criterion (SC1-SC6), a reason code, or a file.
+  # Worthless:        "Low-code was easier but less flexible"
+  # Worth everything: "T8: the builder appended every check to the bookings table, so the data changed - FAIL"
+  - T8: both builds left the fixed B1 and B2 bookings unchanged after the checks.
+  - T7: 13:00-14:00 touches B2 at 14:00; strict overlap rules leave the slot available.
+  - app/ui.js: textContent renders results as text; the hostile HTML input did not create an image or alert.
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
